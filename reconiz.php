@@ -1,0 +1,54 @@
+ <?php
+if(!defined('VOLUNTEER')) {
+	exit('Access Denied');
+}
+include './common/common.php';
+	if($core->user['uid']==0)
+	{
+		mentionMsg("./index.php?a=login",'在登录之前不能进行此操作。');
+	}
+	else if($core->user['adminid'] < 3){
+		mentionMsg("./index.php?a=selfinfo",'你当前的权限不能进行此操作。');
+	}
+	$U['name'] = $core->user['name'];
+	$U['stu_num'] = $core->user['stu_num'];
+	$U['act_time'] = $core->user['act_time'];
+	
+	// 如果 主办方是超级管理员的 hoster_id 即为校级认证，约定值为 1
+	$findBigBoss = $db->find('user',array('adminid'=>9),array('uid'));
+	$isBigBoss = -1;
+	if( $findBigBoss)
+	{
+		$findBigBossHID = $db->find('hoster',$findBigBoss,array('hoster_id'));
+		$isBigBoss = $findBigBossHID['hoster_id'];
+	}
+	if(!$isBigBoss)
+		$isBigBoss = -1;
+
+	
+	$A_LIST = array();
+	$sql = "SELECT `title`,`type`,`time_last`,`hoster`,`hoster_name` FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 ;";
+	$res = $db->query( $sql);
+	$i = 0;
+	if( $res)
+	{
+		while( $row = mysql_fetch_assoc( $res))
+		{
+			foreach( $row as $k=>$v)
+			{
+				$A_LIST[$i][$k]=$v;
+			}
+			$A_LIST[$i]['r_er'] = ( $A_LIST[$i]['hoster'] == $isBigBoss )?1:2;
+			$i++;
+		}
+	}
+	$U['times'] = $i;
+	
+	$smarty->assign( 'U', $U);
+	$smarty->assign( 'A_LIST', $A_LIST);
+	$smarty->assign( 'INTENTION_NAMES', $INTENTION_NAMES);
+	$method='reconize.htm';
+	error_reporting(7);
+	$smarty->assign('title','认证信息 - '.SYSTEM_NAME);
+	$smarty->display($method);
+?>

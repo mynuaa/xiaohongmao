@@ -1,0 +1,158 @@
+<?php /* Smarty version Smarty 3.1.4, created on 2012-06-05 21:06:43
+         compiled from "./templates/admin/about.htm" */ ?>
+<?php /*%%SmartyHeaderCode:14577033964fce0463366989-15892332%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
+$_valid = $_smarty_tpl->decodeProperties(array (
+  'file_dependency' => 
+  array (
+    'ae72872b66cc0390ce33c193c606f981ae9ca626' => 
+    array (
+      0 => './templates/admin/about.htm',
+      1 => 1338800710,
+      2 => 'file',
+    ),
+  ),
+  'nocache_hash' => '14577033964fce0463366989-15892332',
+  'function' => 
+  array (
+  ),
+  'has_nocache_code' => false,
+  'version' => 'Smarty 3.1.4',
+  'unifunc' => 'content_4fce0463447c4',
+),false); /*/%%SmartyHeaderCode%%*/?>
+<?php if ($_valid && !is_callable('content_4fce0463447c4')) {function content_4fce0463447c4($_smarty_tpl) {?><?php echo $_smarty_tpl->getSubTemplate ("header.htm", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 9999, null, array(), 0);?>
+
+<style type="text/css">
+.down-pointer{ font-size:20px;line-height:20px;font-weight:bold;color:red;text-align:center;margin:0;padding:0;width:100%;overflow:hidden; }
+.step-list{ list-style:none;height:240px;margin:20px 0;padding:0;font-size:14px;background:#FFF0F0;padding-top:10px; }
+.step-list li{ width:100%;text-align:center;height:22px;line-height:22px;margin:0;padding:0; }
+.panel1{ width:460px;float:left; }
+.panel2{ width:460px;float:right; }
+.panel2 .block{ background:#FDF5FD;height:240px;font-size:14px;margin-top:20px;text-align:center;padding-top:10px; }
+</style>
+<div id="main">
+	<div class="panel1">
+		<p class="cont-title" style="text-indent:40px;width:460px;padding:0;" >
+				高级用户操作流程：
+		</p>
+		<ul class="step-list"  >
+			<li>
+				<a href="./index.php?a=activities&m=3">
+				<span  >发布活动</span>
+				</a>
+			</li>
+			<li class="down-pointer" >
+				<span>
+					▽
+				</span>
+			</li>
+			<li>
+				<a href="./index.php?a=activities&m=2">
+				<span  >查看用户申请并审核</span>
+				</a>
+			</li>
+			<li class="down-pointer" >
+				<span>
+					▽
+				</span>
+			</li>
+			<li>
+				<a href="javascript:alert('此部分为线下部分，不需在线操作。');">
+				<span  >线下举办活动</span>
+				</a>
+			</li>
+			<li class="down-pointer" >
+				<span>
+					▽
+				</span>
+			</li>
+			<li>
+				<a href="javascript:alert('此部分为线下部分，不需在线操作。');">
+				<span  >通知用户提交参与信息</span>
+				</a>
+			</li>
+			<li class="down-pointer" >
+				<span>
+					▽
+				</span>
+			</li>
+			<li>
+				<a href="./index.php?a=activities&m=4">
+				<span  >核对用户提交参与信息并审核</span>
+				</a>
+			</li>
+		</ul>
+		<p>
+			<br />
+		</p>
+	</div>
+	<div class="panel2">
+	<p>
+		<p class="cont-title" style="text-indent:40px;width:460px;" >星级说明:</p>
+		<div class="block">
+			<table style="width:400px;margin:30px auto;" cellpadding="2" cellspacing="0" border="0" bordercolor="0" align="center">
+			<tbody>
+				<tr>
+					<td align="right" >
+						<span style="white-space:nowrap;"><span >30小时以上：</span><br>
+	</span>
+					</td>
+					<td>
+						<span style="white-space:nowrap;">一星志愿者</span><br>
+					</td>
+					<td align="left" >
+						<img src="./static/img/stars/1.png" />
+					</td>
+				</tr>
+				<tr>
+					<td align="right" >
+						<span style="white-space:nowrap;">60小时以上：</span><br>
+	
+					</td>
+					<td>
+						<span style="white-space:nowrap;">二星志愿者</span><br>
+					</td>
+					<td align="left" >
+						<img src="./static/img/stars/2.png" />
+					</td>
+				</tr>
+				<tr>
+					<td align="right" >
+						<span style="white-space:nowrap;">100小时以上：</span><br></span>
+					</td>
+					<td>
+						<span style="white-space:nowrap;">三星志愿者</span>
+					</td>
+					<td align="left" >
+						<img src="./static/img/stars/3.png" />
+					</td>
+				</tr>
+				<tr>
+					<td align="right" >
+						<span style="white-space:nowrap;">200小时以上：</span><br>
+					</td>
+					<td>
+						<span style="white-space:nowrap;">四星志愿者</span><br>
+					</td>
+					<td align="left" >
+						<img src="./static/img/stars/4.png" />
+					</td>
+				</tr>
+				<tr>
+					<td align="right" >
+						<span style="white-space:nowrap;">300小时以上：</span><br>
+					</td>
+					<td>
+						<span style="white-space:nowrap;">五星志愿者</span><br>
+					</td>
+					<td align="left" >
+						<img src="./static/img/stars/5.png" />
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		</div>
+	</p>
+	</div>
+</div>
+<?php echo $_smarty_tpl->getSubTemplate ("footer.htm", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 9999, null, array(), 0);?>
+<?php }} ?>
