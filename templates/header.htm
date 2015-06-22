@@ -15,7 +15,7 @@
 	<body>
 	{if $UN_VERIFY eq '1'}
 	<div class="hdmention">
-		系统发现你为通过实名认证，请到 <a href="index.php?a=selfinfo">个人信息</a> --&gt; <a href="index.php?a=selfinfo&m=4">实名认证</a> 进行重新认证。
+		系统发现你未通过实名认证，请到 <a href="index.php?a=selfinfo">个人信息</a> --&gt; <a href="index.php?a=selfinfo&m=4">实名认证</a> 进行重新认证。
 		以免给你的使用造成不便。 &nbsp;&nbsp;&nbsp;&nbsp; <a href="index.php?a=selfinfo&m=4">进入&gt;&gt;</a>
 	</div>
 	{/if}
@@ -30,12 +30,11 @@
 				</ul>
 				{if $user['uid'] == 0}
 				<span class="ext_menu">
-					<!-- <span style="margin-left:15px;"><a href="/sso/?page=login&redirect_uri=L3hpYW9ob25nbWFvLw==">注册</a></span> -->
-					<span><a href="index.php?a=login">登陆</a></span>	
+					<span><a href="/sso/?page=login&redirect_uri={$red}">登录</a></span>	
 				</span>
 				{else}
 				<div class="ext_menu">
-					<span><a href="index.php?a=logout" id="logout" onclick="return confirm('纸飞机帐号将一起退出？');"  title="单击后退出登录" >退出</a></span>
+					<span><a href="/sso/?action=logout&redirect_uri={$red}" id="logout">退出</a></span>
 					<span style="overflow:hidden;">欢迎您，<a href='index.php?a=selfinfo' title="用户:{$user['name']}  现有积分 {$user['act_time']} 小时" style="width:158px;"><div style="width:100px;display:inline;float:none;overflow:hidden;">{$user['name']}</div> | 个人信息</a></span>
 				</div>
 				{/if}

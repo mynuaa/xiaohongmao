@@ -30,13 +30,10 @@ class core
 		if(empty($_COOKIE['myauth_uid'])) {
 			$this->user = array(
 				'uid' => 0,
-				'username' => ''
 			);
 		} else {
 			$md5valid = '';
 			list($md5valid, $this->user['uid']) = explode("\t", uc_authcode($_COOKIE['myauth_uid'], 'DECODE', 'myauth'));
-			$this->user['username'] = uc_get_user($this->user['uid'], 1)[0];
-			die($this->user['uid'] . ' ' . $this->user['username']);
 		}
 	}
 	function init_user(){

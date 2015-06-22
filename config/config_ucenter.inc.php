@@ -5,8 +5,8 @@ define('UC_CONNECT', 'mysql');				// 连接 UCenter 的方式: mysql/NULL, 默�
 
 //数据库相关 (mysql 连接时, 并且没有设置 UC_DBLINK 时, 需要配置以下变量)
 define('UC_DBHOST', 'localhost');
-define('UC_DBUSER', 'ucenter');
-define('UC_DBPW', '875cede5244a6d');
+define('UC_DBUSER', 'rexskz');
+define('UC_DBPW', '2147483647');
 define('UC_DBNAME', 'ucenter');
 define('UC_DBCHARSET', 'utf8');
 define('UC_DBTABLEPRE', '`ucenter`.');// UCenter 数据库表前缀

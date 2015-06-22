@@ -1,2 +1,3 @@
 config/db.inc.php
+cache
 templates_c
