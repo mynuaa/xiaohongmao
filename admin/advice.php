@@ -69,8 +69,8 @@ include './common/common.php';
 		}
 		//获取意见信息
 		$V = array();
-		$sql = "SELECT v.vid, v.title, v.content, v.time, v.reply, v.rtime, u.stu_num, u.name 
-				FROM advises v LEFT JOIN user u USING( uid) WHERE v.vid={$vid}; ";
+		$sql = "SELECT v.uid, v.vid, v.title, v.content, v.time, v.reply, v.rtime, u.stu_num, u.name 
+				FROM advises v LEFT JOIN user u USING(uid) WHERE v.vid={$vid}; ";
 		if( $temp = $db->query( $sql))
 		{
 			$V = mysql_fetch_assoc( $temp);

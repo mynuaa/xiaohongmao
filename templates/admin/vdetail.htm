@@ -39,7 +39,7 @@ min-height:300px;
 		</div>
 		<div class="v-describe" >
 			<span class="v-time" >发布时间：</span><span >{$V['time']}</span>
-			<span class="v-owner" >发布者：</span><span >{$V['name']}</span>
+			<span class="v-owner" >发布者：</span><span><a href="?a=user&uid={$V['uid']}">{$V['name']}</a></span>
 		</div>
 		<div class="v-content">
 			{$V['content']}
