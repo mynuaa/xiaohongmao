@@ -88,14 +88,14 @@ class core
 		}
 		if (!$uid) return false;
 		$uid = json_decode($uid, true);
-		$uid = intval($uid['uid']);
+		$uid = $uid['uid'];
 		return $uid;
 	}
 	function init_session(){	
 		if(empty($_COOKIE['myauth_uid'])) {
 			$this->user = array('uid' => 0);
 		} else {
-			$uid = $this->getuid();
+			if (!($uid = $this->getuid())) return;
 			$this->user = array('uid' => intval($uid['uid']));
 		}
 	}
