@@ -91,12 +91,12 @@ class core
 		$uid = $uid['uid'];
 		return $uid;
 	}
-	function init_session(){	
+	function init_session(){
 		if(empty($_COOKIE['myauth_uid'])) {
 			$this->user = array('uid' => 0);
 		} else {
 			if (!($uid = $this->getuid())) return;
-			$this->user = array('uid' => intval($uid['uid']));
+			$this->user = array('uid' => intval($uid));
 		}
 	}
 	function init_user(){
