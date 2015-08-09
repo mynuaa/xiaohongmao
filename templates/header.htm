@@ -35,7 +35,7 @@
 				{else}
 				<div class="ext_menu">
 					<span><a href="/sso/?action=logout&redirect_uri=L3hpYW9ob25nbWFvL2luZGV4LnBocA==" id="logout">退出</a></span>
-					<span style="overflow:hidden;">欢迎您，{$user['uid']}<a href='index.php?a=selfinfo' title="用户:{$user['name']}  现有积分 {$user['act_time']} 小时" style="width:158px;"><div style="width:100px;display:inline;float:none;overflow:hidden;">{$user['name']}</div> | 个人信息</a></span>
+					<span style="overflow:hidden;">欢迎您，<a href='index.php?a=selfinfo' title="用户:{$user['name']}（uid:{$user['uid']}），现有积分 {$user['act_time']} 小时" style="width:158px;"><div style="width:100px;display:inline;float:none;overflow:hidden;">{$user['name']}</div> | 个人信息</a></span>
 				</div>
 				{/if}
 				<div class="cls"></div>
