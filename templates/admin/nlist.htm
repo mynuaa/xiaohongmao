@@ -21,6 +21,13 @@
 	opacity: 0.75;
 	filter: alpha(opacity=75);
 }
+.n-list .ctrl{
+	float:right;
+	margin-right:15px;
+}
+.n-list .ctrl a{
+	color:#4444EE;
+}
 .nt-list{
 	margin:10px 10px;
 	width:810px;
@@ -38,7 +45,7 @@
 			<div style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">
 				<span>公告&动态列表</span>
 				<span>
-					<select name='type' onchange='window.location="./index.php?a=notice&type="+this.value;'>
+					<select name='type' onchange='window.location="?a=notice&type="+this.value;'>
 						<option value='0'>公告</option>
 						<option value='1' {if $type==1}selected='selected'{/if}>往期回顾</option>		
 					</select>
@@ -47,13 +54,14 @@
 			<ul class="n-list clear-after" >
 				{foreach $nlist as $k=>$n}
 					<li {if $k+1 is even}class="unusual"{/if} >
-					<span class="title"><a title="{$n['title']}" href="./index.php?a=notice&nid={$n['nid']}">{$n['title']}</a></span>
+					<span class="title"><a title="{$n['title']}" href="?a=notice&nid={$n['nid']}">{$n['title']}</a></span>
 					<span class="time">{$n['time']}</span>
 					{if $user['adminid'] eq 9}
-						<span style="float:right;margin-right:20px;" ><a href="./index.php?a=notice&nid={$n['nid']}&del=1" onclick="return confirm('确认删除？\n此操作不可恢复！')" style="color:#4444EE;">删除</a></span>
-						<span style="float:right;margin-right:20px;" ><a href="./index.php?a=notice&nid={$n['nid']}&top=1" style="color:#4444EE;">置顶</a></span>
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&del=1" onclick="return confirm('确认删除？\n此操作不可恢复！')">删除</a></span>
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&edit=1">编辑</a></span>
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&top=1">置顶</a></span>
 						{if $n['priority'] neq 0}
-						<span style="float:right;margin-right:20px;" >+{$n['priority']}<a href="./index.php?a=notice&nid={$n['nid']}&notop=1" style="color:#4444EE;">取消置顶</a></span>
+						<span class="ctrl">+{$n['priority']}<a href="?a=notice&nid={$n['nid']}&notop=1">取消置顶</a></span>
 						{/if}
 					{/if}
 					</li>
@@ -63,12 +71,12 @@
 			</ul>
 			<p style="margin:20px auto;text-align:center;" >
 				<span style="margin-left:100px;">
-					<a style="color:gray;" {if $pageno > 1} href="./index.php?a=notice&type={$type}&p={$pageno-1}" {/if} >上一页</a>
+					<a style="color:gray;" {if $pageno > 1} href="?a=notice&type={$type}&p={$pageno-1}" {/if} >上一页</a>
 					<span style="margin:0 10px;">当前第 {$pageno} 页  共 {$totalpage} 页</span>
-					<a  style="color:gray;" {if $pageno < $totalpage} href="./index.php?a=notice&type={$type}&p={$pageno+1}" {/if}>下一页</a>
+					<a  style="color:gray;" {if $pageno < $totalpage} href="?a=notice&type={$type}&p={$pageno+1}" {/if}>下一页</a>
 				</span>
 				<span style="display:none;" >
-					<input id="baseUrl" type="text" hidden value="./index.php?a=notice&type={$type}&p=" >
+					<input id="baseUrl" type="text" hidden value="?a=notice&type={$type}&p=" >
 					<input id="totalPageNum" type="text" hidden value="{$totalpage}" >
 				</span>
 				<span style="float:right;margin:0 10px 0 0;">跳到第<input type="text" id="gotoPage" name="p" style="width:30px;" />页<input type="submit" value="确定" onclick="gotoPage();" /></span>

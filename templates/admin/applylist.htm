@@ -29,7 +29,7 @@ ul.act_li .stu-num{ width:100px; } .act-time{ width:40px; } ul.act_li .sex{ widt
 				<span class="stu-num"> 学号 </span>
 				<span class="act-time"> 积分 </span>
 				<span class="sex">性别</span>
-				<span class="operate"> 操 作 </span>
+				<span class="operate"> 操作 </span>
 			</li>
 			{foreach $list as $k=>$ap}
 			<li {if $k is even}class="unusual" {/if}  >
@@ -47,7 +47,7 @@ ul.act_li .stu-num{ width:100px; } .act-time{ width:40px; } ul.act_li .sex{ widt
 				</span>
 			</li>
 			{foreachelse}
-				<div style="float:none;margin:100px 0 0 180px;font-size:35px;">暂时没有申请信息！</div>
+				<div style="clear:both">暂时没有申请信息！</div>
 			{/foreach}
 		</ul>
 		<p style="margin:20px auto;text-align:center;" >

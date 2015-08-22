@@ -75,7 +75,7 @@
 			else if(step == total){
 				str = '<span class="red">完成！！！</span>';
 			}else{
-				str = '<img src="./static/img/loading.gif" title="进行中..." />&nbsp;&nbsp;已完成 <span class="step">'+step+'</span> 条，共 <span class="total">' + total + '</span> 条. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="percent">'+Math.floor(100*step/total)+'%</span>';
+				str = '<img src="static/img/loading.gif" width="19" height="19">&nbsp;&nbsp;已完成 <span class="step">'+step+'</span> 条，共 <span class="total">' + total + '</span> 条. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="percent">'+Math.floor(100*step/total)+'%</span>';
 			}
 			$("#checkUserCredits").parent('.action').next('.status').html(str);
 		}

@@ -34,7 +34,7 @@
 				<span class="name"> 姓名 </span>
 				<span class="stu-num"> 学号 </span>
 				<span class="sex">性别</span>
-				<span class="operate"> 操 作 </span>
+				<span class="operate"> 操作 </span>
 			</li>
 			{foreach $list as $k=>$ap}
 			<li {if $k is even}class="unusual"{/if}>
@@ -55,7 +55,7 @@
 				</span>
 			</li>
 			{foreachelse}
-				<div style="float:none;margin:100px 0 0 180px;font-size:35px;">暂时没有申请信息！</div>
+				<div style="clear:both">暂时没有申请信息！</div>
 			{/foreach}
 		</ul>
 		<ul class="act_li signl" style="display:none;">
@@ -229,7 +229,7 @@
 			}
 			var url = 'index.php?a=activities&m=4';
 			
-			$('#sconditionI').html('<img src="static/img/loading.gif" />正在进行查询。。。');
+			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
 			$.get(url,data,function(res){
 				$('.signl li').remove();
 				$('.signl').append(res);

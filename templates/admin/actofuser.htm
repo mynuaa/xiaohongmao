@@ -246,7 +246,7 @@
 			}
 			var url = 'index.php?a=activities&m=6';
 			
-			$('#sconditionI').html('<img src="static/img/loading.gif" />正在进行查询。。。');
+			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
 			$.get(url,data,function(res){
 				$('.listbox').empty();
 				$('.listbox').append(res);

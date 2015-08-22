@@ -293,7 +293,7 @@ include_once './common/common.php';
 						}
 					}
 				}else{
-					$info_msg = '请选择提交活动的范围！是否是已发布互动。';
+					$info_msg = '请选择提交活动的范围！是否是已发布活动。';
 				}
 			}
 			$def_hoster = 1 ;

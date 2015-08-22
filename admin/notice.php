@@ -39,7 +39,33 @@ include 'common/common.php';
 		$smarty->display('admin/mention.htm');
 		exit();
 	}else if ( $nid != 0){
-		if(isset($_GET['del']))
+		if(isset($_GET['edit']))
+		{
+			if (isset($_POST['update'])) {
+				if (empty($_POST['title'])) errorOut('标题不能为空。');
+				if (empty($_POST['content'])) errorOut('内容不能为空。');
+				if (!is_numeric($_POST['type'])) errorOut('类型数据错误。');
+				$title = check_input($_POST['title']);
+				$content = check_input( $_POST['content']);
+				$content = nl2br($content);
+				$time = time();
+				$type = intval($_POST['type']);
+				if ($core->user['adminid']==9) $status = 1;
+				else if ($core->user['adminid']>=6) $status = 0;
+				else exit();
+				$sql = "UPDATE `notice` SET `uid` = {$core->user['uid']}, `title` = '{$_POST['title']}', `time` = '{$time}',`content` = '{$_POST['content']}', `status` = '{$status}', `type` = {$_POST['type']} WHERE `nid` = {$nid}";
+				if ($db->query($sql)) header('location:./index.php?a=notice&mention=1');
+				else errorOut('抱歉，更新失败了，因为数据库操作失败。' . mysql_error());
+			}
+			$tem = $db->query("SELECT `title`, `content` FROM `notice` WHERE `nid` = {$nid}");
+			$N = mysql_fetch_assoc($tem);
+			$smarty->assign('N',$N);
+			$smarty->assign('leftmenu',$core->leftmenu['notice']);
+			$smarty->assign('title','修改公告 - '.SYSTEM_NAME);
+			$smarty->display('admin/nedit.htm');
+			exit();
+		}
+		else if(isset($_GET['del']))
 		{
 			if($db->delete('notice',array('nid'=>$nid))){
 				mentionMsg('./index.php?a=notice');
@@ -140,13 +166,11 @@ include 'common/common.php';
 			}else{
 				exit();
 			}
-			$sql = "INSERT INTO `notice` ( `uid`, `title`, `time`,`content`,`status`,`type`) VALUES ( '".$core->user['uid']."', {$title}, '{$time}',{$content},{$status},{$type}) ;";
-			if( $db->query( $sql))
-			{
-				header( 'location:./index.php?a=notice&mention=1');
-			}else{
-				errorOut( '抱歉，发布失败了，因为数据库操作失败。');
-			}
+			$sql = "INSERT INTO `notice` ( `uid`, `title`, `time`,`content`,`status`,`type`) VALUES ( '".$core->user['uid']."', {$title}, '{$time}',{$content},{$status},{$type})";
+			if ($db->query($sql))
+				header('location:./index.php?a=notice&mention=1');
+			else
+				errorOut('抱歉，发布失败了，因为数据库操作失败。');
 		}
 	}else if(3==$m){
 		// 权限控制
