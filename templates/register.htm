@@ -250,7 +250,10 @@ function check_real_name(){
 			{
 				REAL_NAME = true;
 				$('#real_name').text( '恭喜你通过了实名验证！');
-			}else{
+			} else if (255 == res) {
+				REAL_NAME = false;
+				$('#real_name').text( '14、15级学生仔细核对姓名学号并完善所有信息后点击确定，等待管理员为你进行人工实名认证，谢谢配合！');
+			} else {
 				REAL_NAME = false;
 				$('#real_name').text( '很抱歉你未能通过实名认证，请仔细核对你的姓名学号或联系青工部。');
 			}
