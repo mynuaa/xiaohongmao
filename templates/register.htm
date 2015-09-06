@@ -209,7 +209,7 @@ input{ font-family: 微软雅黑; }
       <table width="960px" border="0" cellspacing="0" cellpadding="5" style="margin-bottom:30px;">
         <tbody><tr>
           <td align="center">
-		    <input type="submit" value="[确定]" class="btn" style="border-width:0;background:white;color:black;font-size:15px;cursor:pointer;height:18px;line-height:18px;text-decoration:underline;margin-right:50px;" />
+		    <input type="submit" value="[确定]" class="btn" style="border-width:0;background:white;color:black;font-size:15px;cursor:pointer;text-decoration:underline;margin-right:50px;" />
 		    <input type="reset" value="[重置]" style="border-width:0;background:white;color:black;font-size:14px;height:18px;cursor:pointer;line-height:18px;text-decoration:underline;" class="btn" />
 		  </td>
         </tr>
@@ -251,11 +251,11 @@ function check_real_name(){
 				REAL_NAME = true;
 				$('#real_name').text( '恭喜你通过了实名验证！');
 			} else if (255 == res) {
-				REAL_NAME = false;
+				REAL_NAME = true;
 				$('#real_name').text( '14、15级学生仔细核对姓名学号并完善所有信息后点击确定，等待管理员为你进行人工实名认证，谢谢配合！');
 			} else {
 				REAL_NAME = false;
-				$('#real_name').text( '很抱歉你未能通过实名认证，请仔细核对你的姓名学号或联系青工部。');
+				$('#real_name').text( '很抱歉你未能通过实名认证，请仔细核对你的姓名学号或联系校青协。');
 			}
 		});
 	}

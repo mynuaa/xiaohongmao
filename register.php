@@ -192,8 +192,10 @@ include_once( './common/common.php');
 		//注册成功，完成登录跳转index
 		if( $stu_confirm)
 			mentionMsg('./index.php','即将进入首页<p> 或<a href="./index.php?a=activities">点击进入 志愿活动 页面</a></p>');
+		else if (preg_match('/^..(14|15).....$/', $stu_num))
+			mentionMsg('./index.php', '14、15级学生请等待校青协通过验证。');
 		else
-			mentionMsg('./index.php', '你的学号和姓名未能通过实名认证，请联系青工部进行手工认证。');
+			mentionMsg('./index.php', '你的学号和姓名未能通过实名认证，请联系校青协进行手工认证。');
 	}else{
 		$method = 'register.htm';
 	}
