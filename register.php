@@ -5,6 +5,7 @@
 if(!defined('VOLUNTEER')) {
 	exit('Access Denied');
 }
+die();
 // 加载公用函数库
 include_once( './common/common.php');
 	if( 0 >= $core->user['uid'])

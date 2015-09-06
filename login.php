@@ -6,6 +6,8 @@
 if(!defined('VOLUNTEER')) {
 	exit('Access Denied');
 }
+header('Location: /sso/?page=login&redirect_uri=' . base64_encode('/xiaohongmao/index.php'));
+die();
 include_once( './common/common.php');
 	if ($core->user['uid'] != 0){
 		if( 0==$core->user['adminid'])
