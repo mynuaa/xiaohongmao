@@ -38,9 +38,6 @@ function check_real_name(){
 			{
 				REAL_NAME = true;
 				$('#real_name').text( '实名信息有效。');
-			}else if ('255' == res){
-				REAL_NAME = true;
-				$('#real_name').text( '14、15级新生请等待校青协通过验证。');
 			}else {
 				REAL_NAME = false;
 				$('#real_name').text( '对不起，你的学号或者姓名输入有误，或系统没有相应的实名信息。');
@@ -63,9 +60,6 @@ $('#doverify').click(function(){
 			{
 				REAL_NAME = true;
 				$('#verifying').text( '认证成功。');
-			}else if ('255' == res){
-				REAL_NAME = true;
-				$('#verifying').text( '14、15级新生请等待校青协通过验证。');
 			}else{
 				REAL_NAME = false;
 				$('#verifying').text( res);
