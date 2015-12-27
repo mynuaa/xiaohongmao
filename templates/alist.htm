@@ -21,7 +21,7 @@
 			<div class="select-hoster" >{$HOSTER['all']="所有"}筛选主办方：{html_options name="ho" style="padding:;font-size:14px;line-height:30px;height:24px;width:200px;" selected=$DEF options=$HOSTER}</div>
 		</div>
 		<ul class="act_li clear-after" id='act_li'>
-				<li style="font-weight:bold;"><span class="id"></span><span class="type">活动类型</span><span class="title">活动标题</span><span class="hoster">主办方</span><span class="lasts">活动时长</span><span class="day">活动开始时间</span></li>
+				<li style="font-weight:bold;"><span class="id"></span><span class="type">活动类型</span><span class="title">活动标题</span><span class="hoster">主办方</span><span class="lasts">活动时长</span><span class="day">活动时间</span></li>
 				{foreach $list as $k=>$act}
 				<li {if $k is even}class="unusual" {/if} >
 					<span class="id">{$act['aid']}</span>
@@ -29,7 +29,7 @@
 					<span class="title"><a href="index.php?a=activities&aid={$act['aid']}" title="{$act['title']}" target="_blank" >{$act['title']}</a></span>
 					<span class="hoster">{$HOSTER[$act['hoster']]}</span>
 					<span class="lasts">{$act['time_last']} 小时</span>
-					<span class="day">{$act['time_beg']}</span>
+					<span class="day">{$act['time_beg']} - {$act['time_end']}</span>
 				</li>
 				{foreachelse}
 					<div style="clear:both">暂时没有活动！</div>
