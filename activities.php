@@ -83,7 +83,7 @@ include_once './common/common.php';
 			$totalpage = ceil( $totalrows/$pagesize );
 			
 			$filed = array( 'aid','hoster','type','time_beg', 'time_end','time_last','title');
-			$sql_extend = " ORDER BY `aid` DESC LIMIT {$pageBegin},{$pagesize};";
+			$sql_extend = " ORDER BY `time_end` DESC LIMIT {$pageBegin},{$pagesize};";
 			if( $list = $db->select( 'activities', $condition, $filed, $sql_extend))
 			{
 				for($i=0;$i<count($list);$i++)
