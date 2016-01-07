@@ -99,7 +99,7 @@ include_once( './common/common.php');
 				}
 			}
 
-			$sql = "SELECT SUM(`time_last`) AS `act_time` FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1";
+			$sql = "SELECT SUM(`time_last`) AS `act_time` FROM `join` WHERE `uid`='{$uid}' AND `status` = 1";
 			$t = $db->query($sql);
 			$row = mysql_fetch_assoc($t);
 			$U['act_time'] = $row['act_time'];
