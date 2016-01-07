@@ -43,6 +43,9 @@ include './common/common.php';
 		}
 	}
 	$U['times'] = $i;
+
+	$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1";
+	$U['act_time'] = $db->fetch_first($sql);
 	
 	$smarty->assign( 'U', $U);
 	$smarty->assign( 'A_LIST', $A_LIST);
