@@ -98,6 +98,10 @@ include_once( './common/common.php');
 					$i++;
 				}
 			}
+
+			$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1";
+			$U['act_time'] = $db->fetch_first($sql);
+
 			
 			$U['times'] = $i;
 			if($core->user['adminid']==9)
