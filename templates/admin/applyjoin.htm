@@ -8,8 +8,8 @@
 	ul.act_li li{  padding:5px 0px 5px 20px;margin:0;width:100%;height:22px;line-height:22px;overflow:hidden; }
 	ul.act_li .id{ width:40px;display:none; }
 	.id{ display:none; }
-	ul.act_li .title{ width:220px;text-align:left; } ul.act_li .time{ width:90px; } ul.act_li .name{ width:120px; }
-	ul.act_li .stu-num{ width:110px; } .act-time{ width:80px; } ul.act_li .sex{ width:30px; } ul.act_li .operate{ width:140px; }
+	ul.act_li .title{ width:220px;text-align:left; } ul.act_li .time{ width:90px; } ul.act_li .name{ width:100px; }
+	ul.act_li .stu-num{ width:110px; } .act-time{ width:80px; } ul.act_li .sex{ width:30px; }
 	.act-time .tvalue{ float:left;width:50px; }
 	.modify-time{ visibility:hidden;color:blue; }
 	.modify-time:hover{ visibility:visible; }
@@ -234,6 +234,18 @@
 			}
 			var url = 'index.php?a=activities&m=4';
 			
+			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
+			$.get(url,data,function(res){
+				$('.signl li').remove();
+				$('.signl').append(res);
+				$('#sconditionI').html('查询完毕！');
+			},'html');
+		});
+
+		/**按主办方筛选活动**/
+		$("#selectH").on("change", function(dom){
+			var data = { ajax:6,hoster:dom.value};
+			var url = 'index.php?a=activities&m=4';
 			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
 			$.get(url,data,function(res){
 				$('.signl li').remove();

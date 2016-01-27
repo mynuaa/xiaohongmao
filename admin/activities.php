@@ -556,6 +556,71 @@ EOF;
 					else $str .= '<li>暂时没有申请信息！</li>';
 					echo $str;
 				}
+				else if (6 == $_GET['ajax']) { // 按主办方查看
+					$i = 0;
+					$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
+					$admin_limit_c  = '';
+					if( $hoster_info){
+						$admin_limit = " AND j.hoster='{$hoster_info['hoster_id']}' ";
+						$admin_limit_c = " AND hoster='{$hoster_info['hoster_id']}' ";
+					}
+					$i = 0;
+					$hoster = isset($_GET['hoster']) ? intval($_GET['hoster']) : 0;
+					$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
+							FROM `join` j 
+							LEFT JOIN `user` u USING (uid)
+							WHERE j.`status`='0' AND `hoster` = {$hoster} {$act_limit} {$admin_limit}";
+					$res = $db->query( $sql);
+					while($row = mysql_fetch_array( $res))
+					{
+						foreach($row as $k=>$v){
+							$list[$i][$k] = $v;
+						}
+						// 时间特殊转换成 Y-m-d 形式
+						$list[$i]['sub_time'] = date( 'Y-m-d', $list[$i]['sub_time']);
+						$i++;
+					}
+					$str = <<<EOF
+<li style="font-weight:bold;">
+	<span class="id">序号</span>
+	<span class="title">活动标题</span>
+	<span class="time">活动时间</span>
+	<span class="act-time">时长</span>
+	<span class="name">姓名</span>
+	<span class="stu-num">学号</span>
+	<span class="sex">性别</span>
+	<span class="operate">操作</span>
+</li>
+EOF;
+					if (count($list) > 0) {
+						foreach ($list as $k => $ap) {
+							$ap['sex'] = ($ap['sex'] == 1 ? '男' : '女');
+							$str .= '<li';
+							if ($k % 2 == 1) $str .= ' class="unusual"';
+							$str .= '>';
+							$str .= <<<EOF
+							<span class="id jid{$ap['join_id']}">{$ap['join_id']}</span>
+							<span class="title" title="{$ap['title']}" ><a href="index.php?a=activities&aid={$ap['aid']}" title="{$ap['title']}" target="_blank">{$ap['title']}</a></span>
+							<span class="time">{$ap['sub_time']}</span>
+							<span class="act-time">
+								<span class="tvalue">{$ap['time_last']}</span>
+								<span class="modify-time">修改</span>
+							</span>
+							<span class="name"><a href="index.php?a=user&uid={$ap['uid']}" target="_blank" >{$ap['name']}</a></span>
+							<span class="stu-num">{$ap['stu_num']}</span>
+							<span class="sex">{$ap['sex']}</span>
+							<span class="operate">
+								<a href="javascript:;" class="goThrough method">通过</a>
+								<a href="javascript:;" class="forbiden method">拒绝</a>
+								<a href="javascript:;" class="delete method">删除</a>
+							</span>
+							</li>
+EOF;
+						}
+					}
+					else $str .= '<li>暂时没有申请信息！</li>';
+					echo $str;
+				}
 				exit();
 			}
 			// 查活动列表 100天
@@ -710,68 +775,68 @@ EOF;
 			$method = 'achecklist.htm';
 		}else if( $m=='6'){ //按用户处理
 			if(isset($_GET['ajax']) && 1==$_GET['ajax']){ //查询指定用户的记录
-					if(isset($_GET['suid'])){
-						$condition = " u.`uid`='{$_GET['suid']}' ";
-					}else if(isset($_GET['snum'])){
-						$condition = " u.`stu_num` like '%{$_GET['snum']}%' ";
-					}else if(isset($_GET['snam'])){
-						$condition = " u.`name`='{$_GET['snam']}' ";
-					}
-					
-					$aList = array();
-					$jList = array();
-					
-					$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
-					if( $hoster_info){
-						$admin_limit = " AND j.hoster='{$hoster_info['hoster_id']}' ";
-						$admin_limit2 = " AND ac.hoster='{$hoster_info['hoster_id']}' ";
-					}
-					
-					$sql = "SELECT ap.apply_id,u.uid,u.name,u.stu_num,u.act_time,u.sex,ac.aid,ac.title,ac.time_beg
-						FROM `apply` ap 
-							LEFT JOIN `user` u USING (uid) 
-							LEFT JOIN `activities` ac USING (aid)
-						WHERE ap.`status`='0' 
-							AND {$condition}
-							{$admin_limit2}
-						LIMIT 20 ";
-					$res = $db->query($sql);
-					$i = 0;
-					while( $row =  mysql_fetch_array( $res))
-					{
-						foreach($row as $k=>$v){
-							$aList[$i][$k] = $v;
-						}
-						// 时间特殊转换成 Y-m-d 形式
-						$aList[$i]['time_beg'] = date( 'Y-m-d', $aList[$i]['time_beg']);
-						$i++;
-					}
-					
-					$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
-								FROM `join` j 
-								LEFT JOIN `user` u 
-								USING (uid)
-								WHERE j.`status`='0' 
-								AND {$condition}
-								{$admin_limit}
-							LIMIT 20 ";
-					$res = $db->query( $sql);
-					$i = 0;
-					while( $row =  mysql_fetch_array( $res))
-					{
-						foreach($row as $k=>$v){
-							$jList[$i][$k] = $v;
-						}
-						// 时间特殊转换成 Y-m-d 形式
-						$jList[$i]['sub_time'] = date( 'Y-m-d', $jList[$i]['sub_time']);
-						$i++;
-					}
-
-					$smarty->assign('apply_list',$aList);
-					$smarty->assign('join_list',$jList);
-					$smarty->display('admin/ajaxapplyjoin.htm');
-					exit();
+				if(isset($_GET['suid'])){
+					$condition = " u.`uid`='{$_GET['suid']}' ";
+				}else if(isset($_GET['snum'])){
+					$condition = " u.`stu_num` like '%{$_GET['snum']}%' ";
+				}else if(isset($_GET['snam'])){
+					$condition = " u.`name`='{$_GET['snam']}' ";
 				}
+				
+				$aList = array();
+				$jList = array();
+				
+				$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
+				if( $hoster_info){
+					$admin_limit = " AND j.hoster='{$hoster_info['hoster_id']}' ";
+					$admin_limit2 = " AND ac.hoster='{$hoster_info['hoster_id']}' ";
+				}
+				
+				$sql = "SELECT ap.apply_id,u.uid,u.name,u.stu_num,u.act_time,u.sex,ac.aid,ac.title,ac.time_beg
+					FROM `apply` ap 
+						LEFT JOIN `user` u USING (uid) 
+						LEFT JOIN `activities` ac USING (aid)
+					WHERE ap.`status`='0' 
+						AND {$condition}
+						{$admin_limit2}
+					LIMIT 20 ";
+				$res = $db->query($sql);
+				$i = 0;
+				while( $row =  mysql_fetch_array( $res))
+				{
+					foreach($row as $k=>$v){
+						$aList[$i][$k] = $v;
+					}
+					// 时间特殊转换成 Y-m-d 形式
+					$aList[$i]['time_beg'] = date( 'Y-m-d', $aList[$i]['time_beg']);
+					$i++;
+				}
+				
+				$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
+							FROM `join` j 
+							LEFT JOIN `user` u 
+							USING (uid)
+							WHERE j.`status`='0' 
+							AND {$condition}
+							{$admin_limit}
+						LIMIT 20 ";
+				$res = $db->query( $sql);
+				$i = 0;
+				while( $row =  mysql_fetch_array( $res))
+				{
+					foreach($row as $k=>$v){
+						$jList[$i][$k] = $v;
+					}
+					// 时间特殊转换成 Y-m-d 形式
+					$jList[$i]['sub_time'] = date( 'Y-m-d', $jList[$i]['sub_time']);
+					$i++;
+				}
+
+				$smarty->assign('apply_list',$aList);
+				$smarty->assign('join_list',$jList);
+				$smarty->display('admin/ajaxapplyjoin.htm');
+				exit();
+			}
 				
 			$method = 'actofuser.htm';
 		}else{
