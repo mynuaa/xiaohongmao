@@ -629,6 +629,13 @@ EOF;
 				$list[$i]['sub_time'] = date( 'Y-m-d', $list[$i]['sub_time']);
 				$i++;
 			}
+
+			$hosters = [];
+			$sql = "SELECT `hoster_id`, `hoster_name` FROM `hoster` WHERE `status` = 1";
+			$res = $db->query($sql);
+			while ($row = mysql_fetch_array($res)) {
+				$hosters[$row['hoster_id']] = $row['hoster_name'];
+			}
 			
 			$smarty->assign('BaseUrl',"./index.php?a=activities&m=4{$url_more}");
 			$smarty->assign('pageno',$pageno);
@@ -636,6 +643,7 @@ EOF;
 			$smarty->assign('join_count',$totalrows);
 			$smarty->assign('ACT_LIST',$ACT_LIST);
 			$smarty->assign('DEF',$DEF);
+			$smarty->assign('hosters',$hosters);
 			$method = 'applyjoin.htm'; //表单用ajax提交	另php处理
 		}else if( $m == 5){
 			// 权限控制

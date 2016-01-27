@@ -22,7 +22,7 @@
 			{html_options name="ionlychk" id="selectact" style="padding:;font-size:14px;line-height:30px;height:24px;width:200px;" selected=$DEF options=$ACT_LIST}
 			<a href="javascript:;" onclick="window.location.reload();" >刷新</a>
 			&nbsp;&nbsp;&nbsp;&nbsp;
-			<a href="javascript:;" onclick="$('.act_li').slideToggle('slow');$('.pagebar').toggle();" >按用户查看</a>
+			<a href="javascript:;" onclick="$('.act_li').slideToggle('slow');$('.pagebar').toggle();" >按条件过滤</a>
 		</p>
 		<ul class="act_li normal">
 		<p style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">活动认证列表</p>
@@ -59,17 +59,22 @@
 			{/foreach}
 		</ul>
 		<ul class="act_li signl" style="display:none;">
-			<p class="action_bar" >
-				<label>UID:<input type="radio" class="scondition" name="scondition" value="suid" /></label>
-				<label>学号:<input type="radio" class="scondition" checked name="scondition" value="snum" /></label>
-				<label>姓名:<input type="radio" class="scondition" name="scondition" value="snam" /></label>
-				&nbsp;&nbsp;&nbsp;
-				<input type="text" id="sconditionT" />
-				&nbsp;&nbsp;&nbsp;	
-				<a href="javascript:;" class="query_it method"  >查询</a>
+			<p class="action_bar">
+				<span>&nbsp;<b>选择主办方：</b> </span>
+				<span><select name="" id="selectH">
+					{foreach $hosters as $k => $v}
+					<option value="{$k}">{$v}</option>
+					{/foreach}}
+				</select></span>
+				<span>&nbsp;&nbsp;<b>或者：</b></span>
+				<label>UID<input type="radio" class="scondition" name="scondition" value="suid"></label>
+				<label>学号<input type="radio" class="scondition" checked name="scondition" value="snum"></label>
+				<label>姓名<input type="radio" class="scondition" name="scondition" value="snam"></label>
+				&nbsp;&nbsp;
+				<input type="text" id="sconditionT">
+				<a href="javascript:;" class="query_it method">查询</a>
 				<span id="sconditionI" class="red" style="float:none;"></span>
 			</p>
-			
 		</ul>
 		<p class="pagebar" style="margin:20px auto;text-align:center;" >
 			<span style="margin-left:100px;">
