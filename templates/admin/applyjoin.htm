@@ -243,7 +243,7 @@
 		});
 
 		/**按主办方筛选活动**/
-		$("#selectH").on("change", function(dom){
+		$("#selectH").change(function(dom){
 			var data = { ajax:6,hoster:dom.value};
 			var url = 'index.php?a=activities&m=4';
 			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
