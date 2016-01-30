@@ -158,7 +158,7 @@ include_once './common/common.php';
 						FROM `activities` 
 						WHERE `hoster` = '{$h_id}' AND `status`=1 
 						ORDER BY `update` DESC
-						LIMIT 100";
+						LIMIT 60";
 					$res = $db->query( $sql);
 					if( !$res){
 						$acts = array( '0'=>'近期没有活动');
