@@ -76,8 +76,10 @@
 	}
 	$U['times'] = $i;
 
-	$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 LIMIT 1";
-	$U['act_time'] = $db->find($sql);
+	$sql = "SELECT SUM(`time_last`) AS `act_time` FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 LIMIT 1";
+	$U['act_time'] = $db->query($sql);
+	$U['act_time'] = mysql_fetch_assoc($U['act_time']);
+	$U['act_time'] = $U['act_time']['act_time'];
 
 	if ($json) {
 		$return = [
