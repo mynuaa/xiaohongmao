@@ -53,7 +53,6 @@ class db {
 		}
 		$fieldstr = '';
 		if(!empty($field)){
-			
 			foreach($field as $k=>$v){
 				$fieldstr.= '`'.$v.'`,';
 			}

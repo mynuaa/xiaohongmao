@@ -8,7 +8,7 @@
 		error_reporting(E_ALL);
 		if (isset($_GET['stu_num'])) {
 			$sql = "SELECT `uid` FROM `user` WHERE `stu_num` = '{$_GET['stu_num']}' LIMIT 1";
-			$uid = intval($db->fetch_first($sql));
+			$uid = intval($db->find($sql));
 		}
 		else if (isset($_GET['uid'])) {
 			$uid = intval($_GET['uid']);
