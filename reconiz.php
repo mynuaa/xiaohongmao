@@ -52,6 +52,7 @@
 	if( $findBigBoss)
 	{
 		$findBigBossHID = $db->find('hoster',$findBigBoss,array('hoster_id'));
+		var_dump($findBigBossHID);
 		$isBigBoss = $findBigBossHID['hoster_id'];
 	}
 	if(!$isBigBoss)
