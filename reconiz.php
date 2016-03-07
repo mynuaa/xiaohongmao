@@ -75,8 +75,8 @@
 	}
 	$U['times'] = $i;
 
-	$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1";
-	$U['act_time'] = $db->fetch_first($sql);
+	$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 LIMIT 1";
+	$U['act_time'] = $db->find($sql);
 
 	if ($json) {
 		$return = [
