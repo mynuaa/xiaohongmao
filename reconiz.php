@@ -46,17 +46,18 @@
 	$U['stu_num'] = $core->user['stu_num'];
 	$U['act_time'] = $core->user['act_time'];
 
-	// 如果 主办方是超级管理员的 hoster_id 即为校级认证，约定值为 1
-	$findBigBoss = $db->find('user',array('adminid'=>9),array('uid'));
-	$isBigBoss = -1;
-	if( $findBigBoss)
-	{
-		$findBigBossHID = $db->find('hoster',$findBigBoss,array('hoster_id'));
-		var_dump($findBigBossHID);
-		$isBigBoss = $findBigBossHID['hoster_id'];
-	}
-	if(!$isBigBoss)
+	if (!$json) {
+		// 如果 主办方是超级管理员的 hoster_id 即为校级认证，约定值为 1
+		$findBigBoss = $db->find('user',array('adminid'=>9),array('uid'));
 		$isBigBoss = -1;
+		if( $findBigBoss)
+		{
+			$findBigBossHID = $db->find('hoster',$findBigBoss,array('hoster_id'));
+			$isBigBoss = $findBigBossHID['hoster_id'];
+		}
+		if(!$isBigBoss)
+			$isBigBoss = -1;
+	}
 
 	$A_LIST = array();
 	$sql = "SELECT `title`,`type`,`time_last`,`hoster`,`hoster_name` FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 ;";
@@ -70,7 +71,7 @@
 			{
 				$A_LIST[$i][$k]=$v;
 			}
-			$A_LIST[$i]['r_er'] = ( $A_LIST[$i]['hoster'] == $isBigBoss )?1:2;
+			if (!$json) $A_LIST[$i]['r_er'] = ( $A_LIST[$i]['hoster'] == $isBigBoss )?1:2;
 			$i++;
 		}
 	}
