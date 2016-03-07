@@ -84,7 +84,7 @@
 			'alist' => $A_LIST,
 			'intention' => $INTENTION_NAMES
 		];
-		echo json_encode($result, JSON_UNESCAPE_UNICODE);
+		echo json_encode($return, JSON_UNESCAPE_UNICODE);
 	}
 	else {
 		$smarty->assign( 'U', $U);
