@@ -6,7 +6,27 @@
 	if (isset($_GET['json']) && $_GET['json'] == 1) {
 		if (isset($_GET['stu_num'])) {
 			$sql = "SELECT `uid` FROM `user` WHERE `stu_num` = '{$_GET['stu_num']}' LIMIT 1";
-			$core->user['uid'] = $db->fetch_first($sql);
+			$uid = intval($db->fetch_first($sql));
+		}
+		else if (isset($_GET['uid'])) {
+			$uid = intval($_GET['uid']);
+		}
+		$core->user = ['uid' => $uid];
+		$u_info = $db->find('user', ['uid' => $uid], ['name', 'stu_num', 'act_time', 'adminid']);
+		if (empty($u_info)) {
+			$core->user = [
+				'uid' => '0',
+				'name'=>'0',
+				'stu_num' => '0',
+				'adminid' => '0',
+				'act_time'=> '0'
+			];
+		}
+		else {
+			$core->user['name'] = $u_info['name'];
+			$core->user['stu_num'] = $u_info['stu_num'];
+			$core->user['adminid'] = $u_info['adminid'];
+			$core->user['act_time'] = $u_info['act_time'];
 		}
 		$json = true;
 	}
