@@ -84,8 +84,7 @@
 	if ($json) {
 		$return = [
 			'u' => $U,
-			'alist' => $A_LIST,
-			'intention' => $INTENTION_NAMES
+			'alist' => $A_LIST
 		];
 		echo json_encode($return, JSON_UNESCAPED_UNICODE);
 	}
