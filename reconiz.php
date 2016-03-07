@@ -1,19 +1,22 @@
- <?php
-if(!defined('VOLUNTEER')) {
-	exit('Access Denied');
-}
-include './common/common.php';
-	if($core->user['uid']==0)
-	{
-		mentionMsg("./index.php?a=login",'在登录之前不能进行此操作。');
-	}
-	else if($core->user['adminid'] < 3){
-		mentionMsg("./index.php?a=selfinfo",'你当前的权限不能进行此操作。');
+<?php
+
+	if(!defined('VOLUNTEER')) exit('Access Denied');
+	include './common/common.php';
+
+	if (isset($_GET['json']) && $_GET['json'] == 1) $json = true;
+	else $json = false;
+	if (!$json) {
+		if($core->user['uid'] == 0) {
+			mentionMsg("./index.php?a=login", '在登录之前不能进行此操作。');
+		}
+		else if($core->user['adminid'] < 3) {
+			mentionMsg("./index.php?a=selfinfo", '你当前的权限不能进行此操作。');
+		}
 	}
 	$U['name'] = $core->user['name'];
 	$U['stu_num'] = $core->user['stu_num'];
 	$U['act_time'] = $core->user['act_time'];
-	
+
 	// 如果 主办方是超级管理员的 hoster_id 即为校级认证，约定值为 1
 	$findBigBoss = $db->find('user',array('adminid'=>9),array('uid'));
 	$isBigBoss = -1;
@@ -25,7 +28,6 @@ include './common/common.php';
 	if(!$isBigBoss)
 		$isBigBoss = -1;
 
-	
 	$A_LIST = array();
 	$sql = "SELECT `title`,`type`,`time_last`,`hoster`,`hoster_name` FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1 ;";
 	$res = $db->query( $sql);
@@ -46,12 +48,23 @@ include './common/common.php';
 
 	$sql = "SELECT SUM(`time_last`) FROM `join` WHERE `uid`='{$core->user['uid']}' AND `status` = 1";
 	$U['act_time'] = $db->fetch_first($sql);
-	
-	$smarty->assign( 'U', $U);
-	$smarty->assign( 'A_LIST', $A_LIST);
-	$smarty->assign( 'INTENTION_NAMES', $INTENTION_NAMES);
-	$method='reconize.htm';
-	error_reporting(7);
-	$smarty->assign('title','认证信息 - '.SYSTEM_NAME);
-	$smarty->display($method);
+
+	if ($json) {
+		$return = [
+			'u' => $U,
+			'alist' => $A_LIST,
+			'intention' => $INTENTION_NAMES
+		];
+		echo json_encode($result, JSON_UNESCAPE_UNICODE);
+	}
+	else {
+		$smarty->assign( 'U', $U);
+		$smarty->assign( 'A_LIST', $A_LIST);
+		$smarty->assign( 'INTENTION_NAMES', $INTENTION_NAMES);
+		$method='reconize.htm';
+		error_reporting(7);
+		$smarty->assign('title','认证信息 - '.SYSTEM_NAME);
+		$smarty->display($method);
+	}
+
 ?>
