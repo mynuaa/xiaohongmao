@@ -3,7 +3,13 @@
 	if(!defined('VOLUNTEER')) exit('Access Denied');
 	include './common/common.php';
 
-	if (isset($_GET['json']) && $_GET['json'] == 1) $json = true;
+	if (isset($_GET['json']) && $_GET['json'] == 1) {
+		if (isset($_GET['stu_num'])) {
+			$sql = "SELECT `uid` FROM `user` WHERE `stu_num` = '{$_GET['stu_num']}' LIMIT 1";
+			$core->user['uid'] = $db->fetch_first($sql);
+		}
+		$json = true;
+	}
 	else $json = false;
 	if (!$json) {
 		if($core->user['uid'] == 0) {
