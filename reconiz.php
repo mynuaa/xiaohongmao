@@ -7,7 +7,7 @@
 		ini_set('display_errors', 'On');
 		error_reporting(E_ALL);
 		if (isset($_GET['stu_num'])) {
-			$uid = intval($db->find('user', ['stu_num' => $_GET['stu_num']], ['uid']));
+			$uid = intval($db->find('user', ['stu_num' => $_GET['stu_num']], ['uid'])['uid']);
 		}
 		else if (isset($_GET['uid'])) {
 			$uid = intval($_GET['uid']);
