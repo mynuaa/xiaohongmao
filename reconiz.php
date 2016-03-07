@@ -4,8 +4,8 @@
 	include './common/common.php';
 
 	if (isset($_GET['json']) && $_GET['json'] == 1) {
-		// ini_set('display_errors', 'On');
-		// error_reporting(E_ALL);
+		ini_set('display_errors', 'On');
+		error_reporting(E_ALL);
 		if (isset($_GET['stu_num'])) {
 			$sql = "SELECT `uid` FROM `user` WHERE `stu_num` = '{$_GET['stu_num']}' LIMIT 1";
 			$uid = intval($db->find($sql));
