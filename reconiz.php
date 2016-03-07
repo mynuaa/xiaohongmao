@@ -4,6 +4,8 @@
 	include './common/common.php';
 
 	if (isset($_GET['json']) && $_GET['json'] == 1) {
+		ini_set('display_errors', 'On');
+		error_reporting(E_ALL);
 		if (isset($_GET['stu_num'])) {
 			$sql = "SELECT `uid` FROM `user` WHERE `stu_num` = '{$_GET['stu_num']}' LIMIT 1";
 			$uid = intval($db->fetch_first($sql));
@@ -11,6 +13,7 @@
 		else if (isset($_GET['uid'])) {
 			$uid = intval($_GET['uid']);
 		}
+		else die(json_encode(['error' => 'wrong uid or stu_num']));
 		$core->user = ['uid' => $uid];
 		$u_info = $db->find('user', ['uid' => $uid], ['name', 'stu_num', 'act_time', 'adminid']);
 		if (empty($u_info)) {
