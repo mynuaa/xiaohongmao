@@ -1,0 +1,6 @@
+<?php
+
+$dbset['host'] = 'localhost';
+$dbset['user'] = 'root';
+$dbset['password'] = '';
+$dbset['database'] = 'volunteer';

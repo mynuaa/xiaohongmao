@@ -5,6 +5,7 @@
 */
 define('VOLUNTEER',true);
 define('SYSTEM_NAME', '志愿服务认证管理系统');
+define('MYAUTH_CERT_PATH', __DIR__ . '/../cert');
 
 $config = array();
 // 管理员的 hoster_id

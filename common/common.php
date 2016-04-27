@@ -20,12 +20,10 @@ function errorOut( $e)
 function mentionMsg( $url, $msg = '操作成功！', $wtime = 3)
 {
 	global $smarty;
-	
 	$smarty->assign( 'URL', $url);
 	$smarty->assign( 'MSG', $msg);
 	$smarty->assign( 'WAIT_TIME', $wtime);
 	$smarty->display( 'success.htm');
-	
 	exit();
 }
 //获取$_POST变量函数

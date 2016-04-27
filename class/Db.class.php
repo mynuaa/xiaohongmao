@@ -2,50 +2,30 @@
 class db {
 	public $conn;
 	public static $sql;
-	public static $instance=null;
-	function __construct( $dbset = null){
-		if( null ==$dbset)
-		{
-			$dbset = array(
-				'host'=>'localhost',
-				'user'=>'root',
-				'password'=>'root',
-				'datebase'=>'test'
-			);
-		}
-		$this->connect( $dbset);
+	public static $instance = null;
+	function __construct($dbset) {
+		$this->connect($dbset);
 		self::$instance = $this;
 	}
-	public function connect( $dbset)
+	public function connect($dbset)
 	{
-		$this->conn = mysql_connect($dbset['host'],$dbset['user'],$dbset['password']);
-		if(!mysql_select_db($dbset['database'],$this->conn)){
-			exit( 'DATABASE CONNECT FAILED !');
-		}
-		mysql_query('set names utf8',$this->conn);
+		$this->conn = new mysqli($dbset['host'],$dbset['user'],$dbset['password'],$dbset['database']);
+		$this->query('set names utf8');
 	}
-	public static function getInstance(){
-		if(is_null(self::$instance)){
+	public static function getInstance() {
+		if (is_null(self::$instance)) {
 			self::$instance = new db;
 		}
 		return self::$instance;
 	}
-	/**
-	 * 构造原生模式供使用
-	 */
-	public function query( $s)
-	{
+	public function query($s) {
 		self::$sql = $s;
-		$result=mysql_query( self::$sql,$this->conn);
+		$result = $this->conn->query(self::$sql);
 		return $result;
 	}
-	/**
-	 * 查询数据库
-	 */
 	public function select($table,$condition=array(),$field = array(),$exten=''){
 		$where='';
 		if(!empty($condition)){
-			
 			foreach($condition as $k=>$v){
 				$where.="`".$k."`='".$v."' and ";
 			}
@@ -61,12 +41,11 @@ class db {
 			$fieldstr = '*';
 		}
 		self::$sql = "select {$fieldstr} from `{$table}` {$where} {$exten}";
-		$result=mysql_query(self::$sql,$this->conn);
-		if( !$result)
-			return false;
+		$result = $this->query(self::$sql);
+		if (!$result) return false;
 		$resuleRow = array();
 		$i = 0;
-		while($row=mysql_fetch_assoc($result)){
+		while($row=$result->fetch_assoc()){
 			foreach($row as $k=>$v){
 				$resuleRow[$i][$k] = $v;
 			}
@@ -74,36 +53,28 @@ class db {
 		}
 		return $resuleRow;
 	}
-	// 查询一条记录
-	public function find( $table,$condition=array(),$field = array(),$exten=''){
+	public function find($table,$condition=array(),$field = array(),$exten=''){
 		$result = $this->select( $table,$condition,$field,$exten);
 		if( isset( $result[0]))
 			return $result[0];
 		else
 			return $result;
 	}
-	/**
-	 * 添加一条记录
-	 */
-	 public function insert($table,$data){
-	 	$values = '';
-	 	$datas = '';
-	 	foreach($data as $k=>$v){
-	 		$values.='`'.$k.'`,';
-	 		$datas.="'$v'".',';
-	 	}
-	 	$values = rtrim($values,',');
-	 	$datas  = rtrim($datas,',');
-	 	self::$sql = "INSERT INTO  `{$table}` ({$values}) VALUES ({$datas})";
-		return mysql_query(self::$sql);
-	 }
-	 /**
-	  * 修改一条记录
-	  */
+	public function insert($table,$data){
+		$values = '';
+		$datas = '';
+		foreach($data as $k=>$v){
+			$values.='`'.$k.'`,';
+			$datas.="'$v'".',';
+		}
+		$values = rtrim($values,',');
+		$datas  = rtrim($datas,',');
+		self::$sql = "INSERT INTO  `{$table}` ({$values}) VALUES ({$datas})";
+		return $this->query(self::$sql);
+	}
 	public function update($table,$data,$condition=array()){
 		$where='';
 		if(!empty($condition)){
-			
 			foreach($condition as $k=>$v){
 				$where.="`".$k."`='".$v."' and ";
 			}
@@ -117,7 +88,7 @@ class db {
 			$updatastr = 'set '.rtrim($updatastr,',');
 		}
 		self::$sql = "update `{$table}` {$updatastr} {$where}";
-		return mysql_query(self::$sql);
+		return $this->query(self::$sql);
 	}
 	/**
 	 * 删除记录
@@ -125,20 +96,18 @@ class db {
 	 public function delete($table,$condition){
 	 	$where='';
 		if(!empty($condition)){
-			
 			foreach($condition as $k=>$v){
 				$where.=$k."='".$v."' and ";
 			}
 			$where='where '.$where .'1=1';
 		}
 		self::$sql = "delete from `{$table}` {$where}";
-		return mysql_query(self::$sql);
-		
+		return $this->query(self::$sql);
 	 }
 	// 字符安全过滤方法
 	public function escape( $s)
 	{
-		return mysql_real_escape_string( $s);
+		return $this->conn->real_escape_string($s);
 	}
 	public static function getLastSql(){
 		echo self::$sql;

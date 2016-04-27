@@ -1,1 +1,0 @@
-UPDATE `join` SET `time_last`='204' WHERE `join_id`='6106' AND `hoster_id`='6'

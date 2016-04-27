@@ -1,3 +1,5 @@
 config/db.inc.php
+config/config_ucenter.inc.php
 cache
-templates_c
+templates_c/
+cert/
