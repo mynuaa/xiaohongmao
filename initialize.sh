@@ -45,7 +45,7 @@ log info '复制完成。'
 cd ..
 
 log info '检查配置文件是否就绪……'
-for file in 'config/config.inc.php' 'config/config_ucenter.inc.php' ; do
+for file in 'config/config.inc.php' 'config/config_ucenter.inc.php' 'config/db.inc.php' ; do
 	if [ ! -f $file ]; then
 		log warning '未找到 '$file' 文件。'
 		flag=1
