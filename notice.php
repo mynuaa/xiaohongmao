@@ -43,7 +43,7 @@ include 'common/common.php';
 		$sql = "SELECT n.title, n.time, n.content, h.hoster_name FROM `notice` n LEFT JOIN `hoster` h USING(uid) WHERE n.status=1 AND n.`nid`={$nid} ;";
 		if($tem = $db->query( $sql))
 		{
-			$N = mysql_fetch_assoc( $tem);
+			$N =  $tem->fetch_assoc();
 			$N['time']=date( 'Y-m-d H:m', $N['time']);
 		}
 		
@@ -57,7 +57,7 @@ include 'common/common.php';
 		$res = $db->query( 'SELECT COUNT(`nid`) AS t FROM `notice` WHERE `status`=1 AND `type`='.$type);
 		if($res)
 		{
-			$res_array = mysql_fetch_assoc( $res);
+			$res_array =  $res->fetch_assoc();
 			$totalrows = $res_array['t'];
 		}else{
 			$totalrows = 0;

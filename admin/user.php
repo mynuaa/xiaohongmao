@@ -101,7 +101,7 @@ include_once('./common/common.php');
 
 			$sql = "SELECT SUM(`time_last`) AS `act_time` FROM `join` WHERE `uid`='{$uid}' AND `status` = 1";
 			$t = $db->query($sql);
-			$row = mysql_fetch_assoc($t);
+			$row = $t->fetch_assoc();
 			$U['act_time'] = $row['act_time'];
 
 
@@ -154,7 +154,7 @@ include_once('./common/common.php');
 			if($res = $db->query($sql))
 			{
 				$i = 0;
-				while($row = mysql_fetch_assoc($res))
+				while($row = $res->fetch_assoc())
 				{
 					foreach($row as $k=>$v)
 					{
@@ -299,7 +299,7 @@ include_once('./common/common.php');
 		$res = $db->query('SELECT COUNT(`uid`) AS t FROM `user` WHERE `adminid` < 6 ;');
 		if($res)
 		{
-			$res_array = mysql_fetch_assoc($res);
+			$res_array = $res->fetch_assoc();
 			$totalrows = $res_array['t'];
 		}else{
 			$totalrows = 0;
@@ -486,7 +486,7 @@ include_once('./common/common.php');
 		$list = array();
 
 		$res=$db->query("SELECT h.hoster_id, h.hoster_name, h.uid,u.name FROM `hoster` AS h LEFT JOIN `user` as u USING (uid);");
-		while($row = mysql_fetch_assoc($res))
+		while($row = $res->fetch_assoc())
 		{
 			if($row['uid'] != $core->user['uid'])
 			{

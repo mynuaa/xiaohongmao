@@ -86,7 +86,7 @@ if(!defined('VOLUNTEER')){
 			$res = $db->query( "SELECT COUNT(`aid`) AS t FROM `activities` WHERE `status`=1 {$where}");
 			if($res)
 			{
-				$res_array = mysql_fetch_assoc( $res);
+				$res_array =  $res->fetch_assoc();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -201,7 +201,7 @@ if(!defined('VOLUNTEER')){
 					ORDER BY `aid` DESC 
 					LIMIT 60 ";
 			$result = $db->query($sql);
-			while($row = mysql_fetch_assoc($result))
+			while($row = $result->fetch_assoc())
 			{
 				$ACT_LIST[$row['aid']]=$row['title'];
 			}
@@ -232,7 +232,7 @@ if(!defined('VOLUNTEER')){
 			$result = $db->query( "SELECT COUNT(`apply_id`) AS t FROM `apply` WHERE `status`=0 {$act_limit_c}");
 			if($result)
 			{
-				$res_array = mysql_fetch_assoc( $result);
+				$res_array =  $result->fetch_assoc();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -253,7 +253,7 @@ if(!defined('VOLUNTEER')){
 			$res = $db->query( $sql);
 			if( $res)
 			{
-				while( $row =  mysql_fetch_assoc( $res))
+				while( $row =   $res->fetch_assoc())
 				{
 					foreach($row as $k=>$v){
 						$list[$i][$k] = $v;
@@ -290,7 +290,7 @@ if(!defined('VOLUNTEER')){
 			$activite_group = array('newgroup'=>'添加新的分组:');
 			if( $r = $db->query('SELECT * FROM `activite_group` ORDER BY `act_group_id` DESC LIMIT 12'))
 			{
-				while( $row = mysql_fetch_assoc($r))
+				while( $row = $r->fetch_assoc())
 				{
 					$activite_group[$row['act_group_id']] =$row['group_name'];
 				}
@@ -631,7 +631,7 @@ EOF;
 					ORDER BY `aid` DESC 
 					LIMIT 60 ";
 			$result = $db->query($sql);
-			while($row = mysql_fetch_assoc($result))
+			while($row = $result->fetch_assoc())
 			{
 				$ACT_LIST[$row['aid']]=$row['title'];
 			}
@@ -1024,7 +1024,7 @@ EOF;
 			if( $res = $db->query($sql))
 			{
 				$i = 0;
-				while( $row = mysql_fetch_assoc( $res))
+				while( $row =  $res->fetch_assoc())
 				{
 					switch($row['status'])
 					{
@@ -1066,12 +1066,12 @@ EOF;
 		$activite_group = array();
 		if( $r = $db->query("SELECT * FROM `activite_group` WHERE `act_group_id`='{$act['act_group_id']}' "))
 		{
-			$row = mysql_fetch_assoc($r);
+			$row = $r->fetch_assoc();
 			$activite_group[$row['act_group_id']] = $row['group_name'];
 		}
 		if( $r = $db->query('SELECT * FROM `activite_group`  ORDER BY `act_group_id` DESC LIMIT 12 '))
 		{
-			while( $row = mysql_fetch_assoc($r))
+			while( $row = $r->fetch_assoc())
 			{
 				$activite_group[$row['act_group_id']] = $row['group_name'] ;
 			}

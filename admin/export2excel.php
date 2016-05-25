@@ -65,7 +65,7 @@ if(isset($_GET['aid']) && is_numeric($_GET['aid']))
 	$objActSheet->getColumnDimension('E')->setWidth(20);
 	$objActSheet->getColumnDimension('F')->setWidth(10);
 	
-	for($i=2; $row = mysql_fetch_assoc($query_res);$i++)
+	for($i=2; $row = $query_res->fetch_assoc();$i++)
 	{
 		$objActSheet->setCellValueExplicit('A'.$i, $row['stu_num'],PHPExcel_Cell_DataType::TYPE_STRING)
 					->setCellValue('B'.$i, $row['name'])

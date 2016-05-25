@@ -34,7 +34,7 @@ include './common/common.php';
 				FROM advises v LEFT JOIN user u USING( uid) WHERE v.vid={$vid}; ";
 		if( $temp = $db->query( $sql))
 		{
-			$V = mysql_fetch_assoc( $temp);
+			$V =  $temp->fetch_assoc();
 			$V['time'] = date( "Y-m-d", $V['time']);
 			$V['rtime'] = date( "Y-m-d", $V['rtime']);
 		}
@@ -47,7 +47,7 @@ include './common/common.php';
 		$res = $db->query( 'SELECT COUNT(`vid`) AS t FROM `advises` ;');
 		if($res)
 		{
-			$res_array = mysql_fetch_assoc( $res);
+			$res_array =  $res->fetch_assoc();
 			$totalrows = $res_array['t'];
 		}else{
 			$totalrows = 0;

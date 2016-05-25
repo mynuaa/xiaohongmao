@@ -74,7 +74,7 @@ include_once './common/common.php';
 			$res = $db->query( "SELECT COUNT(`aid`) AS t FROM `activities` WHERE `status`=1 {$where}");
 			if($res)
 			{
-				$res_array = mysql_fetch_assoc( $res);
+				$res_array =  $res->fetch_assoc();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -132,7 +132,7 @@ include_once './common/common.php';
 			if( $res = $db->query( $sql))
 			{
 				$i = 0;
-				while( $row = mysql_fetch_assoc( $res))
+				while( $row =  $res->fetch_assoc())
 				{
 					foreach( $row as $k=>$v)
 					{
@@ -163,7 +163,7 @@ include_once './common/common.php';
 					if( !$res){
 						$acts = array( '0'=>'近期没有活动');
 					}else{
-						while( $row = mysql_fetch_assoc($res))
+						while( $row = $res->fetch_assoc())
 						{
 							$acts[$row['aid']] = $row['title'];
 						}
@@ -209,7 +209,7 @@ include_once './common/common.php';
 								$sql = "SELECT * FROM `join` WHERE `aid`='{$aid}' AND `uid`='{$core->user['uid']}' AND ( `status`='0' OR `status`=1)";
 								$res = $db->query( $sql);
 								if($res){
-									if(mysql_fetch_assoc($res))
+									if($res->fetch_assoc())
 										$info_msg = '提交失败！你已经提交过申请！';
 									else if( $db->insert( 'join',$data))
 									{
@@ -277,7 +277,7 @@ include_once './common/common.php';
 								$sql = "SELECT * FROM `join` WHERE `title`='{$title}' AND `uid`='{$core->user['uid']}' AND ( `status`='0' OR `status`=1)";
 								$res = $db->query( $sql);
 								if($res){
-									if(mysql_fetch_assoc($res))
+									if($res->fetch_assoc())
 										$info_msg = '提交失败！你已经提交过申请！';
 									else if( $db->insert( 'join',$data))
 									{
@@ -305,7 +305,7 @@ include_once './common/common.php';
 			if( !$res){
 				$def_act = array( '0'=>'近期没有活动');
 			}else{
-				while( $row = mysql_fetch_assoc($res))
+				while( $row = $res->fetch_assoc())
 				{
 					$def_act[$row['aid']] = $row['title'];
 				}
@@ -348,7 +348,7 @@ include_once './common/common.php';
 			if( $res = $db->query( $sql))
 			{
 				$i = 0;
-				while( $row = mysql_fetch_assoc( $res))
+				while( $row =  $res->fetch_assoc())
 				{
 					foreach( $row as $k=>$v)
 					{

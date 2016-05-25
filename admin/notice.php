@@ -58,7 +58,7 @@ include 'common/common.php';
 				else errorOut('抱歉，更新失败了，因为数据库操作失败。' . mysql_error());
 			}
 			$tem = $db->query("SELECT `title`, `content` FROM `notice` WHERE `nid` = {$nid}");
-			$N = mysql_fetch_assoc($tem);
+			$N = $tem->fetch_assoc();
 			$smarty->assign('N',$N);
 			$smarty->assign('leftmenu',$core->leftmenu['notice']);
 			$smarty->assign('title','修改公告 - '.SYSTEM_NAME);
@@ -106,7 +106,7 @@ include 'common/common.php';
 						AND n.`nid`={$nid} ;";
 		if($tem = $db->query( $sql))
 		{
-			$N = mysql_fetch_assoc( $tem);
+			$N =  $tem->fetch_assoc();
 			$N['time']=date( 'Y-m-d H:m', $N['time']);
 		}
 		
@@ -120,7 +120,7 @@ include 'common/common.php';
 		$res = $db->query( "SELECT COUNT(`nid`) AS t FROM `notice` WHERE `type`={$type}");
 		if($res)
 		{
-			$res_array = mysql_fetch_assoc( $res);
+			$res_array =  $res->fetch_assoc();
 			$totalrows = $res_array['t'];
 		}else{
 			$totalrows = 0;
@@ -228,7 +228,7 @@ include 'common/common.php';
 		$sql = "SELECT n.nid,n.title, n.time, n.content, h.hoster_name FROM `notice` n LEFT JOIN `hoster` h USING(uid) WHERE n.status = '0';";
 		if($tem = $db->query( $sql))
 		{
-			while( $N = mysql_fetch_assoc( $tem))
+			while( $N =  $tem->fetch_assoc())
 			{
 				foreach( $N as $k => $v)
 					$nlist[$i][$k] = $N[$k] ;
