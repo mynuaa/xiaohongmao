@@ -86,7 +86,7 @@ if(!defined('VOLUNTEER')){
 			$res = $db->query( "SELECT COUNT(`aid`) AS t FROM `activities` WHERE `status`=1 {$where}");
 			if($res)
 			{
-				$res_array =  $res->fetch_assoc();
+				$res_array = $res->fetch_assoc();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -232,7 +232,7 @@ if(!defined('VOLUNTEER')){
 			$result = $db->query( "SELECT COUNT(`apply_id`) AS t FROM `apply` WHERE `status`=0 {$act_limit_c}");
 			if($result)
 			{
-				$res_array =  $result->fetch_assoc();
+				$res_array =$result->fetch_assoc();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -253,7 +253,7 @@ if(!defined('VOLUNTEER')){
 			$res = $db->query( $sql);
 			if( $res)
 			{
-				while( $row =   $res->fetch_assoc())
+				while( $row = $res->fetch_assoc())
 				{
 					foreach($row as $k=>$v){
 						$list[$i][$k] = $v;
@@ -510,7 +510,7 @@ if(!defined('VOLUNTEER')){
 								{$admin_limit}";
 					$res = $db->query($sql);
 					$i = 0;
-					while ($row = mysql_fetch_array($res)) {
+					while ($row = $res->fetch_array()) {
 						foreach($row as $k=>$v) $list[$i][$k] = $v;
 						$list[$i]['sub_time'] = date('Y-m-d', $list[$i]['sub_time']);
 						$i++;
@@ -571,7 +571,7 @@ EOF;
 							LEFT JOIN `user` u USING (uid)
 							WHERE j.`status`='0' AND `hoster` = {$hoster} {$act_limit} {$admin_limit}";
 					$res = $db->query( $sql);
-					while($row = mysql_fetch_array( $res))
+					while($row =$res->fetch_array())
 					{
 						foreach($row as $k=>$v){
 							$list[$i][$k] = $v;
@@ -666,7 +666,7 @@ EOF;
 								WHERE `status`=0 {$act_limit_c} {$admin_limit_c}");
 			if($result)
 			{
-				$res_array = mysql_fetch_array( $result);
+				$res_array = $result->fetch_array();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -685,7 +685,7 @@ EOF;
 						{$admin_limit}
 					LIMIT {$pageBegin},{$pagesize}";
 			$res = $db->query( $sql);
-			while( $row =  mysql_fetch_array( $res))
+			while( $row = $res->fetch_array())
 			{
 				foreach($row as $k=>$v){
 					$list[$i][$k] = $v;
@@ -698,7 +698,7 @@ EOF;
 			$hosters = [];
 			$sql = "SELECT `hoster_id`, `hoster_name` FROM `hoster` WHERE `status` = 1";
 			$res = $db->query($sql);
-			while ($row = mysql_fetch_array($res)) {
+			while ($row = $res->fetch_array()) {
 				$hosters[$row['hoster_id']] = $row['hoster_name'];
 			}
 			
@@ -802,7 +802,7 @@ EOF;
 					LIMIT 20 ";
 				$res = $db->query($sql);
 				$i = 0;
-				while( $row =  mysql_fetch_array( $res))
+				while( $row = $res->fetch_array())
 				{
 					foreach($row as $k=>$v){
 						$aList[$i][$k] = $v;
@@ -822,7 +822,7 @@ EOF;
 						LIMIT 20 ";
 				$res = $db->query( $sql);
 				$i = 0;
-				while( $row =  mysql_fetch_array( $res))
+				while( $row = $res->fetch_array())
 				{
 					foreach($row as $k=>$v){
 						$jList[$i][$k] = $v;
@@ -1024,7 +1024,7 @@ EOF;
 			if( $res = $db->query($sql))
 			{
 				$i = 0;
-				while( $row =  $res->fetch_assoc())
+				while( $row = $res->fetch_assoc())
 				{
 					switch($row['status'])
 					{

@@ -26,7 +26,7 @@ include_once './common/common.php';
 			$uid = $core->user['uid'];
 			$sql = "select * from user where uid='{$uid}'";
 			$_user = $db->query($sql);
-			$_user = mysql_fetch_array($_user);
+			$_user = $_user->fetch_array();
 			$free_time = $_user['free_time'];
 			$intention = $_user['intention'];
 			$free_time_more = $_user['free_time_more'];

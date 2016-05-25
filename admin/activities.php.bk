@@ -536,7 +536,7 @@ if(!defined('VOLUNTEER')){
 								WHERE `status`=0 {$act_limit_c} {$admin_limit_c}");
 			if($result)
 			{
-				$res_array = mysql_fetch_array( $result);
+				$res_array =  $result->fetch_array();
 				$totalrows = $res_array['t'];
 			}else{
 				$totalrows = 0;
@@ -555,7 +555,7 @@ if(!defined('VOLUNTEER')){
 						{$admin_limit}
 					LIMIT {$pageBegin},{$pagesize}";
 			$res = $db->query( $sql);
-			while( $row =  mysql_fetch_array( $res))
+			while( $row =   $res->fetch_array())
 			{
 				foreach($row as $k=>$v){
 					$list[$i][$k] = $v;
@@ -664,7 +664,7 @@ if(!defined('VOLUNTEER')){
 						LIMIT 20 ";
 					$res = $db->query($sql);
 					$i = 0;
-					while( $row =  mysql_fetch_array( $res))
+					while( $row =   $res->fetch_array())
 					{
 						foreach($row as $k=>$v){
 							$aList[$i][$k] = $v;
@@ -684,7 +684,7 @@ if(!defined('VOLUNTEER')){
 							LIMIT 20 ";
 					$res = $db->query( $sql);
 					$i = 0;
-					while( $row =  mysql_fetch_array( $res))
+					while( $row =   $res->fetch_array())
 					{
 						foreach($row as $k=>$v){
 							$jList[$i][$k] = $v;
