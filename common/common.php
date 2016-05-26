@@ -38,13 +38,8 @@ function getPostVar( $a)
 }
 // 检测数据库语句安全
 function check_input($value){
-		// 去除斜杠
-		if (get_magic_quotes_gpc())
-		  {
-		  $value = stripslashes($value);
-		  }
-		$value = "'" . mysql_real_escape_string($value) . "'";
-		return $value;
+	$value = "'" . addslashes($value) . "'";
+	return $value;
 }
 
 function getFID( $oid , $className )
