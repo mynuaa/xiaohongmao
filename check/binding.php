@@ -8,7 +8,8 @@ require_once '../config/config_ucenter.inc.php';
 require_once '../uc_client/client.php';
 require_once '../class/core.class.php';
 $core = new core() ;
-
+$db = new db($dbset);
+unset($dbset);
 require '../smarty/Smarty.class.php';
 function usrverify($stuid, $password) {
 	$url = "http://ded.nuaa.edu.cn/NetEAn/User/check.asp";
@@ -69,10 +70,6 @@ $content = file_get_contents('php://input');
 $code = $_POST['code'];
 $username = $_POST['username'];
 $password = $_POST['password'];
-$dbhost = 'localhost';
-$dbuser = 'root';
-$dbpass = '';
-$dbdatabase = 'myauth';
 switch ($_POST['type']) {
 	case 'ded':
 		if(dedverify($username,$password)){
@@ -80,19 +77,16 @@ switch ($_POST['type']) {
 			$sql = "select * from user where uid='{$uid}'";
 			$_user = $db->query($sql);
 			$_user = $_user->fetch_array();*/
-			$db=new mysqli($dbhost,$dbuser,$dbpass,$dbdatabase);
 			if(mysqli_connect_error()) {
 				echo "fail";
 			}
 			else {
-				$sql = "select * from sso";
-				$uid = $db->query($sql);
-				$uid = $uid->fetch_array();
-				if($uid){
-					$uid = $uid['auth_id'];
+				$uid = $db->find('user',array( 'stu_num'=>$username),array('uid'));
+				if(count($uid) > 0){
+					$uid = $uid['uid'];
 					$result = qxverify($uid,$code);
 					$result = json_decode($result,true);
-					if($result['errcode'] == 40029) {
+					if($result['errcode'] == 0) {
 						header("Location: http://localhost/zhifeiji/xiaohongmao/check/success.html");
 					}
 					/*< ?php  
@@ -103,6 +97,7 @@ switch ($_POST['type']) {
 					echo "< /script>";  
 					?> */
 					else {
+						echo $result['errmsg'];
 						header("Location: http://localhost/zhifeiji/xiaohongmao/check/error.html");
 					}
 				}

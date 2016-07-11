@@ -2,37 +2,37 @@
 header("Content-type: text/html; charset=utf-8");
 $content = file_get_contents('php://input');
 if(isset($_GET['code'])){
-	$code = $_GET['code'];
-	?>
-	<!DOCTYPE html>
+    $code = $_GET['code'];
+    ?>
+    <!DOCTYPE html>
 <html lang="zh-cmn-Hans">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0">
-    <title>Ğ¡ºìÃ±°ó¶¨ - ÄÏº½ÇàÄêÖ¾Ô¸Õß</title>
+    <title>å°çº¢å¸½ç»‘å®š - å—èˆªé’å¹´å¿—æ„¿è€…</title>
     <link rel="stylesheet" type="text/css" href="http://nuaaqingxie.applinzi.com/Public/jqueryweui/lib/weui.min.css" />
     <link rel="stylesheet" type="text/css" href="http://nuaaqingxie.applinzi.com/Public/jqueryweui/lib/demos.css" />
     <link rel="stylesheet" type="text/css" href="http://nuaaqingxie.applinzi.com/Public/jqueryweui/css/jquery-weui.min.css" />
 </head>
 <body>
 <script language="javascript">
-	function checkall(form){
- 		if (form.username.value=="")  {
-            $.toptip('Ñ§ºÅ/ÕËºÅ²»¿ÉÎª¿Õ', 'error');
- 			return false;
-		}
-		if (form.password.value=="")  {
-            $.toptip('ÃÜÂë²»¿ÉÎª¿Õ', 'error');
-			return false;
-		}
-		return true;
-	}
-	function dedok(){
-		var form = document.getElementById("dedloginform");
-		if(checkall(form)){
-			form.submit();
-		}
-	}
+    function checkall(form){
+        if (form.username.value=="")  {
+            $.toptip('å­¦å·/è´¦å·ä¸å¯ä¸ºç©º', 'error');
+            return false;
+        }
+        if (form.password.value=="")  {
+            $.toptip('å¯†ç ä¸å¯ä¸ºç©º', 'error');
+            return false;
+        }
+        return true;
+    }
+    function dedok(){
+        var form = document.getElementById("dedloginform");
+        if(checkall(form)){
+            form.submit();
+        }
+    }
     function zfjok(){
         var form = document.getElementById("zfjloginform");
         if(checkall(form)){
@@ -41,74 +41,74 @@ if(isset($_GET['code'])){
     }
 </script>
 <div class="demos-header">
-    <h1 class="demos-title">Ğ¡ºìÃ±°ó¶¨</h1>
-   	<p class="demos-sub-title">ÇëÈ·±£±¾ÒµÓòÃûÔÚmy.nuaa.edu.cnÏÂ</p>
+    <h1 class="demos-title">å°çº¢å¸½ç»‘å®š</h1>
+    <p class="demos-sub-title">è¯·ç¡®ä¿æœ¬ä¸šåŸŸååœ¨my.nuaa.edu.cnä¸‹</p>
 </div>
 
 
 <div class="weui_tab">
     <div class="weui_navbar">
         <a href='#tab1' class="weui_navbar_item weui_bar_item_on">
-              Ñ§ºÅ/¹¤ºÅ
+              å­¦å·/å·¥å·
         </a>
         <a href='#tab2' class="weui_navbar_item">
-              ÂÛÌ³ÕËºÅ
+              è®ºå›è´¦å·
         </a>
     </div>
 
  
     <div class="weui_tab_bd">
         <div id="tab1" class="weui_tab_bd_item weui_tab_bd_item_active">
-            <form id="dedloginform" action="binding.php" method="post" onsubmit="return checkall(this)">
+            <form id="dedloginform" action="./binding.php" method="post" onsubmit="return checkall(this)">
                 <div class="weui_cells weui_cells_form" >
                     <div class="weui_cell">
                         <div class="weui_cell_hd">
-                            <label class="weui_label">Ñ§ ºÅ</label>
+                            <label class="weui_label">å­¦ å·</label>
                         </div>
                         <div class="weui_cell_bd weui_cell_primary">
-                            <input class="weui_input" type="number" id="username" name="username" placeholder="ÇëÊäÈëÄãµÄÑ§ºÅ">
+                            <input class="weui_input" type="number" id="username" name="username" placeholder="è¯·è¾“å…¥ä½ çš„å­¦å·">
                         </div>
                     </div>
                     <div class="weui_cell">
                         <div class="weui_cell_hd">
-                            <label class="weui_label">ÃÜ Âë</label>
+                            <label class="weui_label">å¯† ç </label>
                         </div>
                         <div class="weui_cell_bd weui_cell_primary">
-                            <input class="weui_input" type="password" id="password" name="password" placeholder="ÇëÊäÈëÄãµÄ½ÌÎñ´¦ÃÜÂë">
+                            <input class="weui_input" type="password" id="password" name="password" placeholder="è¯·è¾“å…¥ä½ çš„æ•™åŠ¡å¤„å¯†ç ">
                         </div>
                     </div>
                 </div>
                 <input type="hidden" name="code" value="{$code}" >
                 <input type="hidden" name="type" value="ded" >
                 <div class="weui_btn_area">
-                    <a href="javascript:;dedok()" class="weui_btn weui_btn_primary">µÇÂ½</a>
+                    <a href="javascript:;dedok()" class="weui_btn weui_btn_primary">ç™»é™†</a>
                 </div>
             </form>
         </div>
         <div id="tab2" class="weui_tab_bd_item">
-            <form id="zfjloginform" action="binding.php" method="post" onsubmit="return checkall(this)">
+            <form id="zfjloginform" action="./binding.php" method="post" onsubmit="return checkall(this)">
                 <div class="weui_cells weui_cells_form" >
                     <div class="weui_cell">
                         <div class="weui_cell_hd">
-                            <label class="weui_label">ÕË ºÅ</label>
+                            <label class="weui_label">è´¦ å·</label>
                         </div>
                         <div class="weui_cell_bd weui_cell_primary">
-                            <input class="weui_input" type="number" id="username" name="username" placeholder="Ö½·É»úÂÛÌ³ÕËºÅ">
+                            <input class="weui_input" type="number" id="username" name="username" placeholder="çº¸é£æœºè®ºå›è´¦å·">
                         </div>
                     </div>
                     <div class="weui_cell">
                         <div class="weui_cell_hd">
-                            <label class="weui_label">ÃÜ Âë</label>
+                            <label class="weui_label">å¯† ç </label>
                         </div>
                         <div class="weui_cell_bd weui_cell_primary">
-                            <input class="weui_input" type="password" id="password" name="password" placeholder="Ö½·É»úÃÜÂë">
+                            <input class="weui_input" type="password" id="password" name="password" placeholder="çº¸é£æœºå¯†ç ">
                         </div>
                     </div>
                 </div>
                 <input type="hidden" name="code" value="{$code}" >
                 <input type="hidden" name="type" value="zfj" >
                 <div class="weui_btn_area">
-                    <a href="javascript:;zfjok()" class="weui_btn weui_btn_primary">µÇÂ½</a>
+                    <a href="javascript:;zfjok()" class="weui_btn weui_btn_primary">ç™»é™†</a>
                 </div>
             </form>
         </div>
@@ -122,8 +122,9 @@ if(isset($_GET['code'])){
     <script src="http://nuaaqingxie.applinzi.com/Public/jqueryweui/js/jquery-weui.js"></script>
 </body>
 </html>
-	<?php
+<?php
 }
 else {
-	echo "ÄúºÃ";
+    echo "æ²¡æœ‰ä¼ é€’codeå‚æ•°";
 }
+
