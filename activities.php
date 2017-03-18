@@ -412,7 +412,7 @@ include_once './common/common.php';
 				if(!$conflicte){
 					// 判断是否报名过同组别的其他活动
 					$r = $db->query("SELECT `act_group_id` FROM `activities` WHERE `aid`='{$aid}' ");
-					$row = mysql_fetch_row($r);
+					$row = mysqli_fetch_row($r);
 					$group_id = $row[0];
 					if(empty($group_id) || $group_id == 0)
 						$group_conflicte = false;
@@ -422,7 +422,7 @@ include_once './common/common.php';
 									LEFT JOIN `activities` USING(aid) 
 									WHERE `apply`.`uid`='{$core->user['uid']}'
 										AND `activities`.`act_group_id`='{$group_id}' ");
-						$group_conflicte = mysql_fetch_row($r);
+						$group_conflicte = mysqli_fetch_row($r);
 					}
 					if(!$group_conflicte )
 					{
