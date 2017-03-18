@@ -2,10 +2,14 @@
 $_CACHE['settings'] = array (
   'accessemail' => '',
   'censoremail' => '',
-  'censorusername' => '*zhifeiji**zfj**enuaa**纸飞机**管理员**版主**斑竹**校长**fuck**sex**和谐**处女** **　*',
+  'censorusername' => '',
   'dateformat' => 'y-n-j',
   'doublee' => '0',
+  'nextnotetime' => '0',
   'timeoffset' => '28800',
+  'privatepmthreadlimit' => '25',
+  'chatpmthreadlimit' => '30',
+  'chatpmmemberlimit' => '35',
   'pmfloodctrl' => '15',
   'pmcenter' => '1',
   'sendpmseccode' => '1',
@@ -21,8 +25,8 @@ $_CACHE['settings'] = array (
   'maildelimiter' => '0',
   'mailusername' => '1',
   'mailsilent' => '1',
-  'timeformat' => 'h:i A',
-  'privatepmthreadlimit' => '25',
-  'chatpmthreadlimit' => '30',
-  'chatpmmemberlimit' => '35',
+  'login_failedtime' => '5',
+  'version' => '1.6.0',
 );
+
+?>

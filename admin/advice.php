@@ -120,7 +120,7 @@ include './common/common.php';
 			$sql = "INSERT INTO `advises` ( `uid`, `title`, `time`,`content`) VALUES ( '".$core->user['uid']."', {$title}, '{$time}',{$content}) ;";
 			if( $db->query( $sql))
 			{
-				header( 'location:./index.php?a=advice&vid='.mysql_insert_id());
+				header( 'location:./index.php?a=advice&vid='.mysqli_insert_id());
 			}else{
 				errorOut( '抱歉，发布失败了，因为数据库操作失败。');
 			}

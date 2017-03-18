@@ -580,7 +580,7 @@ include_once('./common/common.php');
 					$sql = 'CREATE TABLE IF NOT EXISTS `tempforcheckcredits`
 							AS (SELECT `uid` FROM `user` WHERE `adminid`=3)';
 					if($db->query($sql)){
-						$qr = mysql_fetch_row($db->query('SELECT count(*) FROM `tempforcheckcredits` '));
+						$qr = mysqli_fetch_row($db->query('SELECT count(*) FROM `tempforcheckcredits` '));
 						$R['rest'] = $R['total']=$qr[0];
 						$R['sta'] = 'continue';
 					}
@@ -593,7 +593,7 @@ include_once('./common/common.php');
 					$sql = "SELECT `uid` FROM `tempforcheckcredits` LIMIT {$per_time} ";
 					if($qr = $db->query($sql)){
 						$uids = array();
-						while($row = mysql_fetch_row($qr))
+						while($row = mysqli_fetch_row($qr))
 							$uids[] = $row[0];
 						foreach($uids as $uid){
 							$sql = "SELECT SUM(`time_last`)
@@ -601,7 +601,7 @@ include_once('./common/common.php');
 									WHERE `uid`='{$uid}'
 										AND `status`='1' ";
 							$qr = $db->query($sql);
-							$row = mysql_fetch_row($qr);
+							$row = mysqli_fetch_row($qr);
 							$credit = $row[0];
 							$sql = "UPDATE `user`
 									SET `act_time`='{$credit}'
@@ -612,7 +612,7 @@ include_once('./common/common.php');
 							$db->query($sql);
 						}
 
-						$qr = mysql_fetch_row($db->query('SELECT count(*) FROM `tempforcheckcredits` '));
+						$qr = mysqli_fetch_row($db->query('SELECT count(*) FROM `tempforcheckcredits` '));
 						$R['rest'] = $qr[0];
 						if($R['rest']>0)
 							$R['sta'] = 'continue';

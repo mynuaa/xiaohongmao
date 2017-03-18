@@ -13,7 +13,7 @@ if(isset($_GET['ajax']))
 			$aid = intval($_GET['aid']);
 			$sql = "SELECT `uid` FROM `apply` WHERE `aid`='{$aid}' AND `status`= 1 ;";
 			$queryRes = $db->query($sql);
-			while( $row = mysql_fetch_row($queryRes))
+			while( $row = mysqli_fetch_row($queryRes))
 			{
 				$userStr .= $row[0].',';
 			}

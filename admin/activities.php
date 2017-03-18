@@ -17,7 +17,7 @@ if(!defined('VOLUNTEER')){
 	if (isset($_GET['m']) && is_numeric($_GET['m'])){
 		$m = intval($_GET['m']);
 	}
-	
+
 	$aid = 0;
 	if (isset($_GET['aid']) && is_numeric($_GET['aid'])){
 		$aid = intval($_GET['aid']);
@@ -30,7 +30,7 @@ if(!defined('VOLUNTEER')){
 	}
 	// 获取当前页开始的行
 	$pageBegin = $pagesize * ($pageno-1);
-	
+
 	// 初始化主办方列表 及 当前用户权限
 	$hoster_info = NULL;
 	$HOSTER = array();
@@ -40,7 +40,7 @@ if(!defined('VOLUNTEER')){
 		{
 			// 对应的 主办方ID 对应主办方名称
 			$HOSTER[$v['hoster_id']] = $v['hoster_name'];
-			
+
 			if( $core->user['adminid'] < 9){ //权限为二级用户
 				if( $v['uid'] == $core->user['uid'])
 				{
@@ -48,7 +48,7 @@ if(!defined('VOLUNTEER')){
 				}
 			}
 		}// 遍历结束
-		
+
 		if( $core->user['adminid'] < 9){ //权限为二级用户
 			if( !$hoster_info)
 			{
@@ -80,7 +80,7 @@ if(!defined('VOLUNTEER')){
 				$url_part = '&h_id='.$def;
 			}
 			// 活动状态 未审核 0 | 已审核 1
-			
+
 			// 指定主办方的活动
 			// 获取总条数
 			$res = $db->query( "SELECT COUNT(`aid`) AS t FROM `activities` WHERE `status`=1 {$where}");
@@ -93,8 +93,8 @@ if(!defined('VOLUNTEER')){
 			}
 			// 获取总页码
 			$totalpage = ceil( $totalrows/$pagesize );
-			
-			
+
+
 			$filed = array( 'aid','hoster','type','time_beg', 'time_end','time_last','title');
 			$sql_extend = " ORDER BY `aid` DESC LIMIT {$pageBegin},{$pagesize};";
 			if( $list = $db->select( 'activities', $condition, $filed, $sql_extend))
@@ -107,7 +107,7 @@ if(!defined('VOLUNTEER')){
 			}else{
 				$list = array();
 			}
-			
+
 			$smarty->assign( 'totalpage',$totalpage);
 			$smarty->assign( 'pageno',$pageno);
 			$smarty->assign('DEF' , $def);
@@ -118,7 +118,6 @@ if(!defined('VOLUNTEER')){
 			exit( 'Access LIMIT !');
 		}else if ($m == 2)
 		{
-			
 			// 处理 ajax 相关操作
 			if( isset( $_GET['ajax']))
 			{
@@ -126,9 +125,9 @@ if(!defined('VOLUNTEER')){
 					if(isset($_GET['ap_id']) && is_numeric( $_GET['ap_id'])){
 						$apply_id = intval( $_GET['ap_id']);
 						if($hoster_info){
-							$sql = "UPDATE  
-								`apply` AS ap LEFT JOIN  `activities` AS ac USING ( aid ) 
-								SET ap.status =1 
+							$sql = "UPDATE
+								`apply` AS ap LEFT JOIN  `activities` AS ac USING ( aid )
+								SET ap.status =1
 								WHERE ap.apply_id ='{$apply_id}' AND ac.hoster = {$hoster_info['hoster_id']};";
 						}else{ // 最高管理员
 							$sql = "UPDATE `apply` SET `status` = 1 WHERE `apply_id`='{$apply_id}' ;";
@@ -146,9 +145,9 @@ if(!defined('VOLUNTEER')){
 					{
 						$apply_id = intval( $_POST['ap_id']);
 						if($hoster_info){
-							$sql = "UPDATE  
-								`apply` AS ap LEFT JOIN  `activities` AS ac USING ( aid ) 
-								SET ap.status = 5 
+							$sql = "UPDATE
+								`apply` AS ap LEFT JOIN  `activities` AS ac USING ( aid )
+								SET ap.status = 5
 								WHERE ap.apply_id ='{$apply_id}' AND ac.hoster = {$hoster_info['hoster_id']};";
 						}else{ // 最高管理员
 							$sql = "UPDATE `apply` SET `status` = 5 WHERE `apply_id`='{$apply_id}' ;";
@@ -175,7 +174,7 @@ if(!defined('VOLUNTEER')){
 					}else{
 						if(isset($_GET['ap_id']) && is_numeric( $_GET['ap_id'])){
 							$apply_id = intval( $_GET['ap_id']);
-							
+
 							if( $db->delete( 'apply',array( 'apply_id'=>$apply_id))){
 								echo '1';
 							}else{
@@ -185,20 +184,20 @@ if(!defined('VOLUNTEER')){
 							echo '不是有效的申请序列号。';
 						}
 					}
-					
+
 				}
 				exit(0); // ajax 强制结束
 			}
-			
-			// 计数 | 不完善			
+
+			// 计数 | 不完善
 			$sql = "SELECT count(`apply_id`) FROM `apply` WHERE `status`='0' ";
-			$ap_count = mysql_fetch_row( $db->query($sql));
+			$ap_count = mysqli_fetch_row( $db->query($sql));
 			$ap_count = $ap_count[0];
 			// 查活动列表 100天
 			$ACT_LIST = array('0'=>'全部');
-			$sql =" SELECT `aid`,`title` 
-					FROM `activities` 
-					ORDER BY `aid` DESC 
+			$sql =" SELECT `aid`,`title`
+					FROM `activities`
+					ORDER BY `aid` DESC
 					LIMIT 60 ";
 			$result = $db->query($sql);
 			while($row = $result->fetch_assoc())
@@ -218,7 +217,7 @@ if(!defined('VOLUNTEER')){
 				$DEF = $_GET['ionlychk']; //记录这个限制，传到显示页面
 			}
 
-			
+
 			//用户申请查看
 			$i = 0;
 			$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
@@ -226,8 +225,8 @@ if(!defined('VOLUNTEER')){
 				$admin_limit = " AND ac.hoster='{$hoster_info['hoster_id']}' ";
 			}
 
-			
-			
+
+
 			//分页
 			$result = $db->query( "SELECT COUNT(`apply_id`) AS t FROM `apply` WHERE `status`=0 {$act_limit_c}");
 			if($result)
@@ -237,16 +236,16 @@ if(!defined('VOLUNTEER')){
 			}else{
 				$totalrows = 0;
 			}
-			
+
 			// 获取总页码
 			$totalpage = ceil( $totalrows/$pagesize );
-			
-			
+
+
 			$sql = "SELECT ap.apply_id,u.uid,u.name,u.stu_num,u.act_time,u.sex,ac.aid,ac.title,ac.time_beg
-						FROM `apply` ap 
-							LEFT JOIN `user` u USING (uid) 
+						FROM `apply` ap
+							LEFT JOIN `user` u USING (uid)
 							LEFT JOIN `activities` ac USING (aid)
-						WHERE ap.`status`='0' 
+						WHERE ap.`status`='0'
 							{$admin_limit}
 							{$act_limit}
 						LIMIT {$pageBegin},{$pagesize} ";
@@ -263,7 +262,6 @@ if(!defined('VOLUNTEER')){
 					$i++;
 				}
 			}
-			
 			$smarty->assign('BaseUrl',"./index.php?a=activities&m=2{$url_more}");
 			$smarty->assign('pageno',$pageno);
 			$smarty->assign('totalpage',$totalpage);
@@ -275,7 +273,7 @@ if(!defined('VOLUNTEER')){
 			//活动发布操作
 			// 声明 $info_msg 做提示信息
 			$info_msg ='';
-			
+
 			// 初始用户权限列表
 			$h_access = array();
 			if( !$hoster_info)
@@ -285,7 +283,7 @@ if(!defined('VOLUNTEER')){
 				$h_access[$hoster_info['hoster_id']] = $hoster_info['hoster_name'];
 			}
 			// 初始化后， $HOSTER 为 以主办方ID为索引，名字为值的数组
-			
+
 			// 初始化活动分组表
 			$activite_group = array('newgroup'=>'添加新的分组:');
 			if( $r = $db->query('SELECT * FROM `activite_group` ORDER BY `act_group_id` DESC LIMIT 12'))
@@ -319,7 +317,7 @@ if(!defined('VOLUNTEER')){
 				{//
 					errorOut( '不规范的主办方选项！');
 				}
-				
+
 				if( !isset( $INTENTION_NAMES[$type]))
 				{
 					errorOut( '不是有效的活动类型！');
@@ -363,7 +361,7 @@ if(!defined('VOLUNTEER')){
 							errorOut( '新活动分组添加失败！');
 						}
 						else
-							$act_group_id = mysql_insert_id();
+							$act_group_id = mysqli_insert_id();
 					}
 					else
 						$act_group_id = 0;
@@ -373,7 +371,7 @@ if(!defined('VOLUNTEER')){
 				// 管理员发布活动跳过审核步骤
 				if( $core->user['adminid'] == 9)
 					$status = 1;
-					
+
 				$update = time();
 				$filed = '';
 				$filed_date ='';
@@ -394,11 +392,11 @@ if(!defined('VOLUNTEER')){
 				{
 					errorOut( '数据添加失败！');
 				}else{
-					$aid = mysql_insert_id();
+					$aid = mysqli_insert_id();
 					$info_msg = "活动 <a href=\"?a=activities&aid={$aid}\" target=\"_blank\" >{$title}</a> 添加成功！";
 				}
 			}
-			
+
 			$smarty->assign( 'HOSTER_LI' , $h_access);
 			$smarty->assign( 'ACTIVITE_GROUP' , $activite_group);
 			$smarty->assign('info_msg',$info_msg);
@@ -414,13 +412,13 @@ if(!defined('VOLUNTEER')){
 						}
 						// 该认证请求的相关信息
 						$join_info = $db->find('join',$condition,array( 'uid','time_last'));
-						
+
 						if( $join_info){
 							// 认证通过
 							if( $db->update( 'join',array('status'=>1),$condition)){
 								// 用户积分自动添加
-								$sql = "update 
-									`user` set `act_time` = `act_time` + {$join_info['time_last']} 
+								$sql = "update
+									`user` set `act_time` = `act_time` + {$join_info['time_last']}
 									where `uid`='{$join_info['uid']}' ;";
 								if( $db->query( $sql)){
 									echo '1';
@@ -441,9 +439,9 @@ if(!defined('VOLUNTEER')){
 					{
 						$join_id = intval( $_POST['j_id']);
 						if($hoster_info){
-							$sql = "UPDATE  
-								`join` AS j LEFT JOIN  `activities` AS ac USING ( aid ) 
-								SET j.status = 5 
+							$sql = "UPDATE
+								`join` AS j LEFT JOIN  `activities` AS ac USING ( aid )
+								SET j.status = 5
 								WHERE j.join_id ='{$join_id}' AND ac.hoster = '{$hoster_info['hoster_id']}';";
 						}else{ // 最高管理员
 							$sql = "UPDATE `join` SET `status` = 5 WHERE `join_id`='{$join_id}' ;";
@@ -470,9 +468,9 @@ if(!defined('VOLUNTEER')){
 						$j_id = intval( $_GET['j_id']);
 						if($db->delete( 'join', array('join_id'=>$j_id)))
 							echo '1';
-						else 
+						else
 							echo '数据操作失败！';
-					}else 
+					}else
 						echo '不是规范的ID格式！';
 				}else if(4==$_GET['ajax']){ // 修改申请的活动时间
 					if(isset($_GET['mjid']) && is_numeric($_GET['mjid'])){
@@ -567,7 +565,7 @@ EOF;
 					$i = 0;
 					$hoster = isset($_GET['hoster']) ? intval($_GET['hoster']) : 0;
 					$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
-							FROM `join` j 
+							FROM `join` j
 							LEFT JOIN `user` u USING (uid)
 							WHERE j.`status`='0' AND `hoster` = {$hoster} {$act_limit} {$admin_limit}";
 					$res = $db->query( $sql);
@@ -625,10 +623,10 @@ EOF;
 			}
 			// 查活动列表 100天
 			$ACT_LIST = array('0'=>'全部');
-			$sql =" SELECT `aid`,`title` 
-					FROM `activities` 
+			$sql =" SELECT `aid`,`title`
+					FROM `activities`
 					WHERE `status`='1'
-					ORDER BY `aid` DESC 
+					ORDER BY `aid` DESC
 					LIMIT 60 ";
 			$result = $db->query($sql);
 			while($row = $result->fetch_assoc())
@@ -648,7 +646,7 @@ EOF;
 				$DEF = $_GET['ionlychk']; //记录这个限制，传到显示页面
 			}
 
-			
+
 			//用户申请查看
 			$i = 0;
 			$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
@@ -658,11 +656,11 @@ EOF;
 				$admin_limit_c = " AND hoster='{$hoster_info['hoster_id']}' ";
 			}
 
-			
-			
+
+
 			//分页
-			$result = $db->query( "SELECT COUNT(`join_id`) AS t 
-								FROM `join` 
+			$result = $db->query( "SELECT COUNT(`join_id`) AS t
+								FROM `join`
 								WHERE `status`=0 {$act_limit_c} {$admin_limit_c}");
 			if($result)
 			{
@@ -671,16 +669,16 @@ EOF;
 			}else{
 				$totalrows = 0;
 			}
-			
+
 			// 获取总页码
 			$totalpage = ceil( $totalrows/$pagesize );
-			
+
 			$i = 0;
 			$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
-					FROM `join` j 
-					LEFT JOIN `user` u 
+					FROM `join` j
+					LEFT JOIN `user` u
 					USING (uid)
-					WHERE j.`status`='0' 
+					WHERE j.`status`='0'
 						{$act_limit}
 						{$admin_limit}
 					LIMIT {$pageBegin},{$pagesize}";
@@ -701,7 +699,7 @@ EOF;
 			while ($row = $res->fetch_array()) {
 				$hosters[$row['hoster_id']] = $row['hoster_name'];
 			}
-			
+
 			$smarty->assign('BaseUrl',"./index.php?a=activities&m=4{$url_more}");
 			$smarty->assign('pageno',$pageno);
 			$smarty->assign('totalpage',$totalpage);
@@ -714,7 +712,7 @@ EOF;
 			// 权限控制
 			if($core->user['adminid'] != 9)
 				exit( 'LIMIT !');
-			
+
 			if( isset( $_GET['ajax']))
 			{
 				if( '1' == $_GET['ajax'])
@@ -733,9 +731,9 @@ EOF;
 					if( isset($_POST['ac_id']) && is_numeric($_POST['ac_id']))
 					{
 						$a_id = intval( $_POST['ac_id']);
-						$sql = "UPDATE  
-							`activities` 
-							SET status = 5 
+						$sql = "UPDATE
+							`activities`
+							SET status = 5
 							WHERE `aid` ='{$a_id}';";
 						if( $db->query( $sql )){
 							$data = array( 'record_id'=>'ac'.$a_id ,
@@ -782,21 +780,21 @@ EOF;
 				}else if(isset($_GET['snam'])){
 					$condition = " u.`name`='{$_GET['snam']}' ";
 				}
-				
+
 				$aList = array();
 				$jList = array();
-				
+
 				$admin_limit = ''; //  ---------- 二级用户限制，只能查看相应的申请 -----------
 				if( $hoster_info){
 					$admin_limit = " AND j.hoster='{$hoster_info['hoster_id']}' ";
 					$admin_limit2 = " AND ac.hoster='{$hoster_info['hoster_id']}' ";
 				}
-				
+
 				$sql = "SELECT ap.apply_id,u.uid,u.name,u.stu_num,u.act_time,u.sex,ac.aid,ac.title,ac.time_beg
-					FROM `apply` ap 
-						LEFT JOIN `user` u USING (uid) 
+					FROM `apply` ap
+						LEFT JOIN `user` u USING (uid)
 						LEFT JOIN `activities` ac USING (aid)
-					WHERE ap.`status`='0' 
+					WHERE ap.`status`='0'
 						AND {$condition}
 						{$admin_limit2}
 					LIMIT 20 ";
@@ -811,12 +809,12 @@ EOF;
 					$aList[$i]['time_beg'] = date( 'Y-m-d', $aList[$i]['time_beg']);
 					$i++;
 				}
-				
+
 				$sql = "SELECT j.join_id,j.aid,j.title,j.hoster_name,j.time_last,j.sub_time,u.uid,u.name,u.stu_num,u.sex
-							FROM `join` j 
-							LEFT JOIN `user` u 
+							FROM `join` j
+							LEFT JOIN `user` u
 							USING (uid)
-							WHERE j.`status`='0' 
+							WHERE j.`status`='0'
 							AND {$condition}
 							{$admin_limit}
 						LIMIT 20 ";
@@ -837,19 +835,18 @@ EOF;
 				$smarty->display('admin/ajaxapplyjoin.htm');
 				exit();
 			}
-				
+
 			$method = 'actofuser.htm';
 		}else{
 			$method = '404.htm';
 		}
-		
 		$smarty->assign('list',$list);
 	}else{	//单个活动信息查看
 		// 声明 $info_msg 做提示信息
 		$info_msg ='';
 		// 修改权限控制
 		$modify = false;
-		
+
 		if( isset( $_GET['ajax']))
 		{
 			if( '1' == $_GET['ajax'])
@@ -878,7 +875,7 @@ EOF;
 					{
 						$available = TRUE;
 					}
-					
+
 					if($available)
 					{
 						if($db->delete('apply',array('apply_id'=>$apply_id)))
@@ -893,7 +890,7 @@ EOF;
 		// 详细信息页更多信息展示
 		if( isset($_GET['edit'])&&( $_GET['edit']==1))
 		{
-			// 初始化后， $HOSTER 为 以主办方ID为索引，名字为值的数组			
+			// 初始化后， $HOSTER 为 以主办方ID为索引，名字为值的数组
 			if( !empty($_POST)){
 				$table_activities = array(
 					'hoster'=>'hoster',
@@ -917,7 +914,7 @@ EOF;
 				{//不存在对应的主办方
 					errorOut( '不规范的主办方选项！');
 				}
-				
+
 				// 调整活动类型数值
 				if( !isset( $INTENTION_NAMES[$type]))
 				{
@@ -961,7 +958,7 @@ EOF;
 							errorOut( '新活动分组添加失败！');
 						}
 						else
-							$act_group_id = mysql_insert_id();
+							$act_group_id = mysqli_insert_id();
 					}
 					else
 						$act_group_id = 0;
@@ -981,7 +978,7 @@ EOF;
 				if( $hoster_info){ //二级用户增加限制
 					$condition['hoster']=$hoster_info['hoster_id'];
 				}
-				
+
 				if( !$db->update( 'activities',$date, $condition))
 				{
 					errorOut( '数据修改失败！');
@@ -1016,10 +1013,10 @@ EOF;
 			$apply['reject'] = array();
 			$apply['none'] = array();
 			// 显示申请列表
-			$sql = "SELECT ap.apply_id,ap.status,u.uid,u.stu_num, u.name, u.sex 
-					FROM `apply` ap 
-					LEFT JOIN `user` u 
-					USING(uid) 
+			$sql = "SELECT ap.apply_id,ap.status,u.uid,u.stu_num, u.name, u.sex
+					FROM `apply` ap
+					LEFT JOIN `user` u
+					USING(uid)
 					WHERE `aid`='{$aid}' ;";
 			if( $res = $db->query($sql))
 			{
@@ -1058,7 +1055,7 @@ EOF;
 			$act['time_beg'] = date( 'Y-m-d',$act['time_beg']);
 			$act['time_end'] = date( 'Y-m-d',$act['time_end']);
 			$act['time_apply_end_str'] = date( 'Y-m-d',$act['time_apply_end']);
-			
+
 		}else{
 			$info_msg = '该活动不存在！';
 		}
@@ -1077,7 +1074,8 @@ EOF;
 			}
 		}
 		$activite_group['newgroup'] = '添加新的分组:';
-		
+		$smarty->assign( 'ACTIVITE_GROUP' , $activite_group);
+
 		if( $hoster_info){ // 二级用户权限判断
 			if($hoster_info['hoster_id'] == $act['hoster']){
 				$modify = true;
@@ -1087,14 +1085,13 @@ EOF;
 			$master = true;
 			$modify = true;
 		}
-		
+
 		$smarty->assign( 'modify', $modify);
 		$smarty->assign( 'master', $master);
 		$smarty->assign( 'act', $act);
 		$smarty->assign( 'info_msg', $info_msg);
 	}
-	
-	$smarty->assign( 'ACTIVITE_GROUP' , $activite_group);	
+
 	$smarty->assign( 'HOSTER' , $HOSTER);
 	$smarty->assign( 'INTENTION_NAMES', $INTENTION_NAMES);
 	// 处理模板

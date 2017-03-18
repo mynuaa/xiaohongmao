@@ -55,7 +55,7 @@ include 'common/common.php';
 				else exit();
 				$sql = "UPDATE `notice` SET `uid` = {$core->user['uid']}, `title` = '{$_POST['title']}', `time` = '{$time}',`content` = '{$_POST['content']}', `status` = '{$status}', `type` = {$_POST['type']} WHERE `nid` = {$nid}";
 				if ($db->query($sql)) header('location:./index.php?a=notice&mention=1');
-				else errorOut('抱歉，更新失败了，因为数据库操作失败。' . mysql_error());
+				else errorOut('抱歉，更新失败了，因为数据库操作失败。' . mysqli_error());
 			}
 			$tem = $db->query("SELECT `title`, `content` FROM `notice` WHERE `nid` = {$nid}");
 			$N = $tem->fetch_assoc();

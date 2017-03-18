@@ -240,13 +240,67 @@ a#logout {
 	height: 30px;
 	line-height: 30px;
 	text-indent: 10px;
-	font-family: 微软雅黑;
+	font-family: '微软雅黑';
 	font-size: 16px;
 }
 .list-title {
-	font-size: 14px;
-	text-indent: 1em;
+	padding: 0 0.5em;
+	box-sizing: border-box;
 	margin: 4px 0 10px 0;
+	color: black;
+	font-size: 16px;
+	border-radius: 4px;
+}
+.list-title a {
+	color: #222;
+    font-size: 16px;
+	line-height: 30px;
+	display: inline-block;
+	text-decoration: none;
+}
+.list-title a:hover {
+	color: #CC0000;
+}
+.main-notice {
+	height: 180px;
+}
+.main-notice .list-title {
+	width: 300px;
+	background: -webkit-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -moz-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -ms-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -o-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+}
+.main-advise, .main-notice{
+	float: left;
+	width: 300px;
+	height: 120px;
+	margin-top: 10px;
+	margin-left: 5px;
+	overflow: hidden;
+}
+.main-advise .list-title{
+	width: 300px;
+	background: -webkit-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -moz-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -ms-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -o-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+}
+.main-acts .list-title{
+	background: -webkit-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -moz-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -ms-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -o-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+}
+.f_r {
+	float: right;
+}
+.n-list li {
+	width: 100%;
+	clear: both;
 }
 .method {
 	text-decoration: none;
@@ -256,7 +310,6 @@ a#logout {
 	font-size: 0.8em;
 	padding: 3px 8px;
 }
-.btn {}
 .btn:hover {
 	cursor: pointer;
 	background: #cccccc;

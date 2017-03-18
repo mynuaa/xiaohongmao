@@ -1,7 +1,4 @@
 <?php
-	// 关闭错误提示
-	error_reporting(0);
-
 	require_once './config/config.inc.php';
 	require_once './config/db.inc.php';
 	require_once './class/Db.class.php';
