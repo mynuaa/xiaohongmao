@@ -231,6 +231,7 @@ include_once './common/common.php';
 					$mention = '请输入姓名。';
 				else
 				{
+					require_once "./libsso/libsso.class.php";
 					$stu_num = $db->escape($_GET['num']);
 					$name = $db->escape($_GET['name']);
 					$stu_confirm =  false;
@@ -238,6 +239,10 @@ include_once './common/common.php';
 					$check_stu_num = array();
 					$check_stu_num = $db->select( 'fulldata', array( 'xh'=>$stu_num, 'xm'=>$name),array('xh') );
 					
+					$info = SSO::getUserByDed($stu_num);
+					if ($name == $info['name']) {
+						$stu_confirm = true;
+					}
 					if( count( $check_stu_num) > 0)
 							$stu_confirm = true;
 				
