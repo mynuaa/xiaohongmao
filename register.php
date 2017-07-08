@@ -7,6 +7,8 @@ if(!defined('VOLUNTEER')) {
 }
 // 加载公用函数库
 include_once( './common/common.php');
+require_once "./libsso/libsso.class.php";
+
 	if( 0 >= $core->user['uid'])
 	{
 		mentionMsg('/', '请先到纸飞机进行注册。');
@@ -88,7 +90,11 @@ include_once( './common/common.php');
 		// 判断是否为在校学生
 		$check_stu_num = array();
 		$check_stu_num = $db->select( 'fulldata', array( 'xh'=>$db->escape($stu_num), 'xm'=>$db->escape($name) ),array('xh') );
-		
+
+		$info = SSO::getUserByDed($stu_num);
+		if ($name == $info['name']) {
+			$stu_confirm = true;
+		}
 		if( count( $check_stu_num) > 0)
 				$stu_confirm = true;
 		// 判断是否有同样的用户
@@ -191,7 +197,7 @@ include_once( './common/common.php');
 		echo "<hr/>";
 		//注册成功，完成登录跳转index
 		if( $stu_confirm)
-			mentionMsg('./index.php','即将进入首页<p> 或<a href="./index.php?a=activities">点击进入 志愿活动 页面</a></p>');
+			mentionMsg('./index.php','操作成功。即将进入首页<p> 或<a href="./index.php?a=activities">点击进入 志愿活动 页面</a></p>');
 		else
 			mentionMsg('./index.php', '你的学号和姓名未能通过实名认证，请联系校青协进行手工认证。');
 	}else{
