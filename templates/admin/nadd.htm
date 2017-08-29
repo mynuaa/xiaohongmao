@@ -34,17 +34,22 @@ div#ct div{ float:none; }
 	</div>
 	
 {* 编辑器需要的JS *}
-<script type="text/javascript" src="./static/kindeditor/kindeditor-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/kindeditor-all-min.js"></script>
 <script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
-<script type="text/javascript" >
+<script type="text/javascript">
 	var hasInput = false;
 	$(function() {
-		var editor = KindEditor.create('textarea[name="content"]',{
-					width : '700px',
-					height : '100px',
-					items:EDITOR_ITEMS,
-					afterFocus : function(){ if(!hasInput) editor.text('');hasInput=true; }
-				});
+		KindEditor.ready(function(K) {
+			window.editor = K.create('textarea[name="content"]',{
+				width: '700px',
+				height: '100px',
+				items: EDITOR_ITEMS,
+				afterFocus: function() {
+					if (!hasInput) editor.text('');
+					hasInput = true;
+				}
+			});
+        });
 	});
 </script>
 {* 编辑器需要的JS *}
