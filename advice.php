@@ -58,11 +58,15 @@ include './common/common.php';
 		//获取列表信息
 		$exten = "ORDER BY `vid` DESC  LIMIT {$pageBegin},{$pagesize} ";
 		
-		if(! $list = $db->select('advises', array(),array('vid', 'title', 'time'), $exten))
-		{
+		if(! $list = $db->select('advises', array(),array('vid', 'title', 'time'), $exten)){
 			$list = array();
+		}else{
+			foreach ($list as &$l) {
+				$l['title'] = htmlspecialchars($l['title']);
+			}
 		}
-		
+
+		var_dump($list);die();
 		$smarty->assign( 'pageno', $pageno);
 		$smarty->assign( 'totalpage',$totalpage);
 		$smarty->assign('list',$list);
