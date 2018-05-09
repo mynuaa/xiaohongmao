@@ -4,3 +4,4 @@ cache
 templates_c/
 cert/
 attached/
+.vscode/
