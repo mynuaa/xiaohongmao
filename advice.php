@@ -35,6 +35,10 @@ include './common/common.php';
 		if( $temp = $db->query( $sql))
 		{
 			$V =  $temp->fetch_assoc();
+			
+			$V['title'] = htmlspecialchars($V['title']);
+			$V['content'] = htmlspecialchars($V['content']);
+
 			$V['time'] = date( "Y-m-d", $V['time']);
 			$V['rtime'] = date( "Y-m-d", $V['rtime']);
 		}
@@ -58,11 +62,14 @@ include './common/common.php';
 		//获取列表信息
 		$exten = "ORDER BY `vid` DESC  LIMIT {$pageBegin},{$pagesize} ";
 		
-		if(! $list = $db->select('advises', array(),array('vid', 'title', 'time'), $exten))
-		{
+		if(! $list = $db->select('advises', array(),array('vid', 'title', 'time'), $exten)){
 			$list = array();
+		}else{
+			foreach ($list as &$l) {
+				$l['title'] = htmlspecialchars($l['title']);
+			}
 		}
-		
+
 		$smarty->assign( 'pageno', $pageno);
 		$smarty->assign( 'totalpage',$totalpage);
 		$smarty->assign('list',$list);
