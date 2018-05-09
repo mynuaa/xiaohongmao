@@ -35,6 +35,10 @@ include './common/common.php';
 		if( $temp = $db->query( $sql))
 		{
 			$V =  $temp->fetch_assoc();
+			
+			$V['title'] = htmlspecialchars($V['title']);
+			$V['content'] = htmlspecialchars($V['content']);
+
 			$V['time'] = date( "Y-m-d", $V['time']);
 			$V['rtime'] = date( "Y-m-d", $V['rtime']);
 		}
@@ -66,7 +70,6 @@ include './common/common.php';
 			}
 		}
 
-		var_dump($list);die();
 		$smarty->assign( 'pageno', $pageno);
 		$smarty->assign( 'totalpage',$totalpage);
 		$smarty->assign('list',$list);
