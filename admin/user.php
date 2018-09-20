@@ -57,6 +57,8 @@ include_once('./common/common.php');
 				}
 				else
 				{
+					errorOut('系统升级中');
+					return;//暂时禁止删除
 					$byUid = array('uid'=>$uid);
 					$delAction = $db->delete('user', $byUid) &&
 						$db->delete('join',$byUid) &&
