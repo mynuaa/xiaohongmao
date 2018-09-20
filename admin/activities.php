@@ -464,6 +464,8 @@ if(!defined('VOLUNTEER')){
 					}
 				}else if(3==$_GET['ajax']){ // 删除记录
 					if($hoster_info) exit( 'Access Denied !');
+					errorOut('系统升级中');
+					return;//暂时禁止删除
 					if( isset($_GET['j_id']) && is_numeric($_GET['j_id'])){
 						$j_id = intval( $_GET['j_id']);
 						if($db->delete( 'join', array('join_id'=>$j_id)))
